@@ -115,7 +115,8 @@ export async function processEvent(q: Queryable, evt: IntegrationEvent): Promise
       [sid, status, end, at],
     );
     if (!rows.length) outcome = "stale"; // an equal-or-newer event already decided the state
-    if (status === "expired" && outcome === "applied") await q.query("delete from sessions where subscriber_id = $1", [sid]);
+    // Sessions are kept on expiry on purpose: every page and action re-checks the entitlement, so an
+    // expired subscriber can see why, renew, and still download their data, but cannot use the app.
   }
   await q.query(
     "insert into integration_events (event_id, type, external_id, occurred_at, outcome) values ($1, $2, $3, $4, $5)",

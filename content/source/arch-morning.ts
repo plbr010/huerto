@@ -339,7 +339,11 @@ const energy_bites: Archetype = {
     if (top) c.step(`Roll into 16 walnut-size balls with damp hands. If you like, roll them in ${E([top])} to coat.`, `Forma 16 bolitas del tamaño de una nuez con las manos húmedas. Si quieres, rebózalas en ${S([top])}.`, [top]);
     else c.step(`Roll into 16 walnut-size balls with damp hands.`, `Forma 16 bolitas del tamaño de una nuez con las manos húmedas.`, []);
     c.step(`Chill for 30 minutes to firm up.`, `Refrigera 30 minutos para que se endurezcan.`, [], 30);
-    if (extras.includes("maple_syrup")) c.steps[1].uses.push("maple_syrup"), (c.steps[1].en = c.steps[1].en.replace("Add the", "Add the maple syrup, the")), (c.steps[1].es = c.steps[1].es.replace("Añade ", "Añade el sirope de arce, "));
+    if (extras.includes("maple_syrup")) {
+      c.steps[1].uses.push("maple_syrup");
+      c.steps[1].en = c.steps[1].en.replace("Add the", "Add the maple syrup, the");
+      c.steps[1].es = c.steps[1].es.replace("Añade ", "Añade el sirope de arce, ");
+    }
     c.prepMin = 15; c.cookMin = 0;
     c.tags.add("no_cook"); c.tags.add("make_ahead"); c.tags.add("batch");
     c.storage = { en: "Keeps 1 week in the fridge or 2 months frozen.", es: "Se conservan 1 semana en la nevera o 2 meses congeladas." };

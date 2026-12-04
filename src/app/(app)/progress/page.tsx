@@ -32,7 +32,8 @@ export default async function ProgressPage({ searchParams }: PageProps<"/progres
   const p = await progress(sid, now);
   const today = now.toISOString().slice(0, 10);
   const todays = p.checkins.find((c) => c.day === today);
-  const toDisplayWeight = (kg: string | null) => (kg === null ? "" : units === "us" ? String(Math.round(Number(kg) * 2.20462 * 10) / 10) : kg);
+  const num = new Intl.NumberFormat(lang === "es" ? "es-ES" : "en-US", { maximumFractionDigits: 1, useGrouping: false });
+  const toDisplayWeight = (kg: string | null) => (kg === null ? "" : num.format(units === "us" ? Number(kg) * 2.20462 : Number(kg)));
   return (
     <>
       <PageHeader title={t("progress.title")} back={{ href: "/more", label: t("nav.more") }} />

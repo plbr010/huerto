@@ -473,13 +473,13 @@
    },
    {
     "id": "leek",
-    "qty": 112,
+    "qty": 0.5,
     "unit": "unit",
     "optional": false,
     "scalable": true,
     "note": {
      "en": "white and light green parts sliced and rinsed",
-     "es": "con la parte blanca y verde clara en rodajas y bien lavados"
+     "es": "con la parte blanca y verde clara en rodajas y bien lavado"
     }
    },
    {
@@ -12651,7 +12651,7 @@
   "ingredients": [
    {
     "id": "leek",
-    "qty": 320,
+    "qty": 1.5,
     "unit": "unit",
     "optional": false,
     "scalable": true,
@@ -16239,7 +16239,7 @@
   "ingredients": [
    {
     "id": "leek",
-    "qty": 320,
+    "qty": 1.5,
     "unit": "unit",
     "optional": false,
     "scalable": true,
@@ -19781,7 +19781,7 @@
   "ingredients": [
    {
     "id": "leek",
-    "qty": 320,
+    "qty": 1.5,
     "unit": "unit",
     "optional": false,
     "scalable": true,

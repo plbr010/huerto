@@ -100,6 +100,12 @@ export class Ctx {
     return this.sel.sweet;
   }
 
+  /** Add a portion written in grams; counted ingredients (a leek, an onion) are converted to pieces. */
+  addGrams(id: string, grams: number, o: { optional?: boolean; note?: L10n; fixed?: boolean } = {}): string {
+    const i = ing(id);
+    return this.add(id, i.unit !== "g" && i.gramsPerUnit ? grams / i.gramsPerUnit : grams, o);
+  }
+
   /** Add an ingredient line. qty is per serving unless `fixed`. */
   add(id: string, qty: number | null, o: { optional?: boolean; note?: L10n; fixed?: boolean } = {}): string {
     const i = ing(id);
@@ -147,7 +153,7 @@ export class Ctx {
 
   addVeg(v: Veg, role: "main" | "side", op: VegOp): string {
     const note = op === "raw" && v.rawCut ? v.rawCut : v.cut;
-    return this.add(v.id, v.qty * (role === "side" ? 0.7 : 1), { note });
+    return this.addGrams(v.id, v.qty * (role === "side" ? 0.7 : 1), { note });
   }
 
   addProtein(p: Protein, scale = 1): string {

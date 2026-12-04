@@ -44,7 +44,8 @@ export function buildShoppingList(recipes: Recipe[], household: number, opts: { 
 }
 
 function roundBuy(q: number, unit: string): number {
-  if (unit === "unit" || unit === "clove") return Math.ceil(q * 2) / 2;
+  // Nobody buys half a leek or half a garlic clove: counted items round up to whole pieces.
+  if (unit === "unit" || unit === "clove") return Math.ceil(q - 1e-9);
   if (unit === "g" || unit === "ml") return q >= 100 ? Math.ceil(q / 10) * 10 : Math.ceil(q);
   return Math.round(q * 4) / 4;
 }

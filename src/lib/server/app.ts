@@ -10,8 +10,10 @@ import {
   blockReason,
   dayIndex,
   generateWeek,
+  emptyWeek,
   inferPreferences,
   passesHardFilters,
+  score,
   seedFor,
   weekStartOf,
   type Diet,
@@ -249,6 +251,12 @@ export async function swapOptions(sid: string, itemId: string, n = 5) {
   });
 }
 
+/** The same explainable reasons the weekly generator stores, for a recipe placed by hand. */
+function reasonsFor(catalog: Map<string, Recipe>, r: Recipe, p: Awaited<ReturnType<typeof getProfile>>, h: History, it: PlanItemRow): Reason[] {
+  const inf = inferPreferences(catalog, h, p.dismissed_inferences);
+  return score(r, toPrefs(p), h, inf, emptyWeek(), seedFor(it.id, it.week_start, 0), `${it.day}-${it.slot}`).reasons;
+}
+
 /** Swap one meal. The new recipe must pass every hard filter; the old one is kept for undo. */
 export async function swapItem(sid: string, itemId: string, newRecipeId: string) {
   const cat = await getCatalog();
@@ -263,7 +271,8 @@ export async function swapItem(sid: string, itemId: string, newRecipeId: string)
     if (block) throw new UserError(`blocked_${block}`);
     if (it.recipe_id === newRecipeId) return { itemId, previous: it.previous_recipe_id };
     await q.query("insert into plan_history (subscriber_id, week_start, day, slot, recipe_id, status, replaced_by) values ($1,$2,$3,$4,$5,$6,'swap')", [sid, it.week_start, it.day, it.slot, it.recipe_id, it.status]);
-    await q.query("update plan_items set recipe_id = $2, previous_recipe_id = $3, status = 'planned', reasons = '{}', updated_at = now() where id = $1", [itemId, newRecipeId, it.recipe_id]);
+    const reasons = reasonsFor(cat.recipes, r, p, h, it);
+    await q.query("update plan_items set recipe_id = $2, previous_recipe_id = $3, status = 'planned', reasons = $4, updated_at = now() where id = $1", [itemId, newRecipeId, it.recipe_id, reasons]);
     await q.query("insert into signals (subscriber_id, kind, recipe_id) values ($1, 'swap_away', $2)", [sid, it.recipe_id]);
     return { itemId, previous: it.recipe_id, slot: it.slot };
   });
@@ -273,10 +282,13 @@ export async function swapItem(sid: string, itemId: string, newRecipeId: string)
 
 /** Undo the last swap on an item and withdraw the weak "swap away" signal. */
 export async function undoSwap(sid: string, itemId: string) {
+  const cat = await getCatalog();
   const ok = await asSubscriber(sid, async (q) => {
     const it = await ownItem(q, sid, itemId);
     if (!it.previous_recipe_id) return false;
-    await q.query("update plan_items set recipe_id = $2, previous_recipe_id = null, updated_at = now() where id = $1", [itemId, it.previous_recipe_id]);
+    const prev = cat.recipes.get(it.previous_recipe_id);
+    const reasons = prev ? reasonsFor(cat.recipes, prev, await getProfile(q, sid), await loadHistory(q, sid, it.week_start), it) : [];
+    await q.query("update plan_items set recipe_id = $2, previous_recipe_id = null, reasons = $3, updated_at = now() where id = $1", [itemId, it.previous_recipe_id, reasons]);
     await q.query(
       `update signals set undone = true where id = (select id from signals where subscriber_id = $1 and kind = 'swap_away' and recipe_id = $2 and not undone order by created_at desc limit 1)`,
       [sid, it.previous_recipe_id],
@@ -548,13 +560,15 @@ export async function weeklySummary(sid: string, weekStart: string) {
 /** Saves the ritual's answers and applies only the suggestions the subscriber ticked. */
 export async function saveWeeklyReview(sid: string, weekStart: string, answers: Record<string, string | number>, accept: string[]) {
   const sum = await weeklySummary(sid, weekStart);
-  const chosen = sum.suggestions.filter((s) => accept.includes(s.key));
+  // A suggestion already applied this week is never applied twice (saving the review again is safe).
+  const before = new Set(sum.review?.applied ?? []);
+  const chosen = sum.suggestions.filter((s) => accept.includes(s.key) && !before.has(s.key));
   const patch: ProfilePatch = Object.assign({}, ...chosen.map((c) => c.patch));
   if (chosen.length) await updateProfile(sid, patch);
   await asSubscriber(sid, (q) =>
     q.query(
       "insert into weekly_reviews (subscriber_id, week_start, answers, applied) values ($1, $2, $3, $4) on conflict (subscriber_id, week_start) do update set answers = excluded.answers, applied = excluded.applied",
-      [sid, weekStart, JSON.stringify(answers), JSON.stringify(chosen.map((c) => c.key))],
+      [sid, weekStart, JSON.stringify(answers), JSON.stringify([...before, ...chosen.map((c) => c.key)])],
     ),
   );
   await trackEvent(sid, "weekly_review_completed", { applied_count: chosen.length });
@@ -600,7 +614,7 @@ const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,
 export async function exploreRecipes(sid: string, query: ExploreQuery, lang: "en" | "es", offset = 0, limit = 24) {
   const cat = await getCatalog();
   const { p, h } = await asSubscriber(sid, async (q) => ({ p: toPrefs(await getProfile(q, sid)), h: await loadHistory(q, sid, weekStartOf(new Date())) }));
-  const terms = norm(query.q ?? "").split(/s+/).filter((t) => t.length > 1).slice(0, 6);
+  const terms = norm(query.q ?? "").split(/\s+/).filter((t) => t.length > 1).slice(0, 6);
   const out: Recipe[] = [];
   for (const r of cat.recipes.values()) {
     if (!passesHardFilters(r, p, h)) continue;

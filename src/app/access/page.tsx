@@ -31,6 +31,11 @@ export default async function AccessPage({ searchParams }: PageProps<"/access">)
             {t("nav.today")} →
           </Link>
         )}
+        {v && v.status !== "active" && (
+          <a href="/api/account/export" className="mt-4 block text-sm font-semibold text-brand underline underline-offset-4">
+            {t("settings.export")}
+          </a>
+        )}
         {renew && (
           <a href={env.subscriptionManageUrl} className={`${btn.primary} mt-4`} rel="noopener noreferrer">
             {t("access.renew")}

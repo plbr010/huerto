@@ -18,6 +18,7 @@ export default async function ReviewPage({ searchParams }: PageProps<"/review">)
   const [sum, cat] = await Promise.all([weeklySummary(sid, week), getCatalog()]);
   const answers = (sum.review?.answers ?? {}) as { feel?: number; hard?: string };
   const applied = new Set(sum.review?.applied ?? []);
+  const offered = sum.suggestions.filter((s) => !applied.has(s.key));
   const label_ = (key: string, patch: Record<string, unknown>) =>
     key === "shorter_cooking" ? t("review.s.shorter_cooking", { n: Number(patch.max_cook_min) }) : key === "more_workouts" || key === "fewer_workouts" ? t(`review.s.${key}`, { n: Number(patch.workouts_per_week) }) : t(`review.s.${key}` as "review.s.budget_goal");
   return (
@@ -74,16 +75,17 @@ export default async function ReviewPage({ searchParams }: PageProps<"/review">)
         </fieldset>
         <section>
           <SectionTitle>{t("review.suggestions")}</SectionTitle>
-          {sum.suggestions.length === 0 ? (
+          {applied.size > 0 && <p className="mb-2 text-sm text-muted">{t("review.appliedAlready", { n: applied.size })}</p>}
+          {offered.length === 0 ? (
             <p className="text-muted">{t("review.noSuggestions")}</p>
           ) : (
             <>
               <p className="-mt-2 mb-2 text-sm text-muted">{t("review.suggestionsHelp")}</p>
               <ul className="space-y-2">
-                {sum.suggestions.map((s) => (
+                {offered.map((s) => (
                   <li key={s.key}>
                     <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border border-line bg-card px-3 py-2">
-                      <input type="checkbox" name="accept" value={s.key} defaultChecked={applied.has(s.key)} className="size-5 accent-[var(--brand)]" />
+                      <input type="checkbox" name="accept" value={s.key} className="size-5 accent-[var(--brand)]" />
                       {label_(s.key, s.patch as Record<string, unknown>)}
                     </label>
                   </li>

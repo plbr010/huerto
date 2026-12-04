@@ -79,6 +79,8 @@ export function validateRecipes(recipes: Recipe[]) {
       if (l.unit !== m.unit) err(r.id, `unit ${l.unit} for ${l.id} (expected ${m.unit})`);
       if (l.qty === null && !["salt", "black_pepper"].includes(l.id)) err(r.id, `missing quantity for ${l.id}`);
       if ((l.unit === "unit" || l.unit === "clove") && !COUNT_NOUNS[l.id]) err(r.id, `no count noun for ${l.id}`);
+      // Counted items (pieces, cloves): a recipe for a few people never needs dozens.
+      if (l.qty !== null && (l.unit === "unit" || l.unit === "clove") && l.qty > (l.id === "corn_tortillas" || l.id === "flour_tortillas" ? 16 : 12)) err(r.id, `implausible count ${l.qty} ${l.id}`);
       if (l.qty !== null && l.unit === "g" && l.qty > 2500) warn(r.id, `very large quantity ${l.qty} g ${l.id}`);
       if (l.note) checkText(r.id, `note(${l.id})`, l.note);
     }

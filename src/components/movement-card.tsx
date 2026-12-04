@@ -21,7 +21,7 @@ export function MovementCard({ move, t, showDay = false }: { move: MovementRow; 
         </Link>
       </h3>
       <p className="text-sm text-muted">
-        {s.warmup.length + s.main.length + s.cooldown.length} · {t("move.warmup")} → {t("move.main")} → {t("move.cooldown")}
+        {t("move.count", { n: s.warmup.length + s.main.length + s.cooldown.length })} · {t("move.warmup")} → {t("move.main")} → {t("move.cooldown")}
       </p>
       <div className="mt-2 flex flex-wrap gap-2">
         <Link href={`/move/session/${move.id}`} className={done ? btn.secondary : btn.primary}>

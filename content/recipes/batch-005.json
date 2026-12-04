@@ -14193,13 +14193,13 @@
    },
    {
     "id": "leek",
-    "qty": 180,
+    "qty": 1,
     "unit": "unit",
     "optional": false,
     "scalable": true,
     "note": {
      "en": "finely chopped",
-     "es": "picados finos"
+     "es": "picado fino"
     }
    },
    {
@@ -15083,13 +15083,13 @@
    },
    {
     "id": "leek",
-    "qty": 180,
+    "qty": 1,
     "unit": "unit",
     "optional": false,
     "scalable": true,
     "note": {
      "en": "finely chopped",
-     "es": "picados finos"
+     "es": "picado fino"
     }
    },
    {
@@ -16866,13 +16866,13 @@
    },
    {
     "id": "leek",
-    "qty": 180,
+    "qty": 1,
     "unit": "unit",
     "optional": false,
     "scalable": true,
     "note": {
      "en": "finely chopped",
-     "es": "picados finos"
+     "es": "picado fino"
     }
    },
    {
@@ -19080,13 +19080,13 @@
    },
    {
     "id": "leek",
-    "qty": 180,
+    "qty": 1,
     "unit": "unit",
     "optional": false,
     "scalable": true,
     "note": {
      "en": "finely chopped",
-     "es": "picados finos"
+     "es": "picado fino"
     }
    },
    {

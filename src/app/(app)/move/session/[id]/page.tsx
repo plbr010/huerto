@@ -25,7 +25,7 @@ export default async function SessionPage({ params }: PageProps<"/move/session/[
     for (let k = 1; k <= b.sets; k++) {
       const sides = b.perSide ? 2 : 1;
       for (let side = 1; side <= sides; side++)
-        steps.push({ title: e.title[lang], detail: `${k}/${b.sets}${b.reps ? ` · ${t("move.reps", { n: b.reps })}` : ""}${b.perSide ? ` · ${side === 1 ? "→" : "←"}` : ""}`, seconds: b.seconds ?? null });
+        steps.push({ title: e.title[lang], detail: `${k}/${b.sets}${b.reps ? ` · ${t("move.reps", { n: b.reps })}` : ""}${b.perSide ? ` · ${t("move.side", { n: side })}` : ""}`, seconds: b.seconds ?? null });
       if (b.restSec && k < b.sets) steps.push({ title: e.title[lang], seconds: b.restSec, rest: true });
     }
   }

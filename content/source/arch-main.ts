@@ -694,8 +694,8 @@ const fritters: Archetype = {
     const [v1, v2] = c.sel.veg;
     const fl = c.add("chickpea_flour", 45);
     const bp = c.add("baking_powder", 0.25);
-    const a1 = c.add(v1.id, 90, { note: ["zucchini", "carrot", "sweet_potato", "butternut_squash"].includes(v1.id) ? { en: "coarsely grated", es: "rallad{o} grues{o}" } : { en: "finely chopped", es: "picad{o} fin{o}" } });
-    const a2 = c.add(v2.id, 50, { note: ["zucchini", "carrot"].includes(v2.id) ? { en: "coarsely grated", es: "rallad{o} grues{o}" } : { en: "finely chopped", es: "picad{o} fin{o}" } });
+    const a1 = c.addGrams(v1.id, 90, { note: ["zucchini", "carrot", "sweet_potato", "butternut_squash"].includes(v1.id) ? { en: "coarsely grated", es: "rallad{o} grues{o}" } : { en: "finely chopped", es: "picad{o} fin{o}" } });
+    const a2 = c.addGrams(v2.id, 50, { note: ["zucchini", "carrot"].includes(v2.id) ? { en: "coarsely grated", es: "rallad{o} grues{o}" } : { en: "finely chopped", es: "picad{o} fin{o}" } });
     const ar = splitAromatics(c.f.aromatics);
     const arom = c.addLines(ar.pan.filter(([id]) => id !== "rosemary"), { mode: "raw" }); const extra = c.addLines([...ar.top, ...ar.ginger]);
     const sp = c.addLines(c.f.spices); const oil = c.oil(1); c.seasoning();

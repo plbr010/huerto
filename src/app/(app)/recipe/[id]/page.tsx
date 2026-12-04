@@ -11,6 +11,7 @@ import { ingredientLine, ingredientName, renderText, scaleQty, type Units } from
 import { tKey } from "@/lib/i18n";
 import { getCatalog, loadHistory, recipeState, toPrefs, trackEvent } from "@/lib/server/app";
 import { getContext } from "@/lib/server/context";
+import { requestLang } from "@/lib/request-lang";
 import { asSubscriber } from "@/lib/server/db";
 
 const one = (v: string | string[] | undefined) => (typeof v === "string" ? v : "");
@@ -176,5 +177,5 @@ export default async function RecipePage({ params, searchParams }: PageProps<"/r
 export async function generateMetadata({ params }: PageProps<"/recipe/[id]">) {
   const { id } = await params;
   const r = (await getCatalog()).recipes.get(id);
-  return { title: r ? r.title.en : "Recipe" };
+  return { title: r ? r.title[await requestLang()] : "Recipe" };
 }

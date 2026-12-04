@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { asSubscriber } from "@/lib/server/db";
-import { ensureWeek, getCatalog, getProfile, regenerateWeek, setItemStatus, swapItem, swapOptions, togglePin, undoSwap, UserError, updateProfile } from "@/lib/server/app";
+import { ensureWeek, exploreRecipes, getCatalog, getProfile, regenerateWeek, setItemStatus, swapItem, swapOptions, togglePin, undoSwap, UserError, updateProfile } from "@/lib/server/app";
 import { blockReason, generateWeek, inferPreferences, safeSubstitutions, type History, type Prefs } from "@/lib/engine/plan";
 import { exerciseAllowed, generateMovementWeek } from "@/lib/engine/movement";
 import { buildShoppingList } from "@/lib/engine/shopping";
@@ -72,9 +72,35 @@ describe("plan engine (pure)", async () => {
     const garlic = list.find((l) => l.ingredientId === "garlic")!;
     expect(garlic.recipes).toHaveLength(3);
   });
+
+  it("shopping list rounds counted items up to whole pieces", () => {
+    const rs = [...cat.recipes.values()].filter((r) => r.ingredients.some((i) => i.id === "leek")).slice(0, 4);
+    for (const household of [1, 2, 3]) {
+      const leek = buildShoppingList(rs, household).find((l) => l.ingredientId === "leek")!;
+      for (const a of leek.amounts) if (a.unit === "unit") expect(Number.isInteger(a.qty)).toBe(true);
+    }
+  });
+
+  it("counted ingredients carry plausible piece counts", () => {
+    for (const r of cat.recipes.values())
+      for (const l of r.ingredients) if ((l.unit === "unit" || l.unit === "clove") && l.qty !== null) expect(l.qty, `${r.id} ${l.id}`).toBeLessThanOrEqual(16);
+  });
 });
 
 describe("plan persistence (db)", () => {
+  it("search matches every word and still applies hard filters", async () => {
+    const sid = await activeSubscriber("search-1", { diet: "vegan", allergens: ["gluten"] });
+    const res = await exploreRecipes(sid, { q: "garbanzos tomate" }, "es");
+    expect(res.total).toBeGreaterThan(0);
+    const cat = await getCatalog();
+    expect(res.total).toBeLessThan(cat.recipes.size / 4); // both words must match, not either
+    for (const r of res.results) {
+      expect(r.ingredients.some((i) => i.id.startsWith("chickpea"))).toBe(true);
+      expect(r.allergens).not.toContain("gluten");
+      expect(r.diet).toBe("vegan");
+    }
+  });
+
   it("creates a persistent week, swaps with undo, and regenerates while keeping history", async () => {
     const sid = await activeSubscriber("plan-1", { diet: "vegan", allergens: ["peanuts"], meal_slots: ["breakfast", "lunch", "dinner"] });
     const monday = new Date("2026-12-07T09:00:00Z");
@@ -89,9 +115,11 @@ describe("plan persistence (db)", () => {
     await swapItem(sid, target.id, options[0].recipe.id);
     let w = await ensureWeek(sid, monday);
     expect(w.items.find((i) => i.id === target.id)!.recipe_id).toBe(options[0].recipe.id);
+    expect(w.items.find((i) => i.id === target.id)!.reasons.length).toBeGreaterThan(0); // still explainable
     await undoSwap(sid, target.id);
     w = await ensureWeek(sid, monday);
     expect(w.items.find((i) => i.id === target.id)!.recipe_id).toBe(target.recipe_id);
+    expect(w.items.find((i) => i.id === target.id)!.reasons.length).toBeGreaterThan(0);
 
     // A recipe that breaks a hard filter is refused even if requested directly.
     const cat = await getCatalog();

@@ -195,7 +195,7 @@ export const CHALLENGES: Challenge[] = [
     days: [
       { en: "Write down every plant you eat today.", es: "Apunta todos los vegetales que comas hoy." },
       { en: "Add a new vegetable you rarely buy.", es: "Añade una verdura que casi nunca compras." },
-      { en: "Swap white bread or rice for a wholegrain version.", es: "Cambia el pan o el arroz blanco por uno integral." },
+      { en: "Swap one refined grain for a whole one, such as brown rice, quinoa or buckwheat.", es: "Cambia un cereal refinado por uno integral, como arroz integral, quinoa o trigo sarraceno." },
       { en: "Sprinkle a mix of seeds on one meal.", es: "Espolvorea una mezcla de semillas en una comida." },
       { en: "Cook a pulse you haven't tried in a while.", es: "Cocina una legumbre que hace tiempo que no pruebas." },
       { en: "Use three different herbs or spices.", es: "Usa tres hierbas o especias distintas." },

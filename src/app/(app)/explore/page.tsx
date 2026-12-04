@@ -111,7 +111,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
       </form>
 
       <p className="mt-5 mb-3 text-sm text-muted" role="status">
-        {t("explore.count", { n: total })}
+        {total === 0 ? t("explore.countNone") : total === 1 ? t("explore.countOne") : t("explore.count", { n: total })}
       </p>
       {total === 0 && <p className="text-muted">{t("explore.none")}</p>}
       <ul className="grid gap-3 sm:grid-cols-2">
