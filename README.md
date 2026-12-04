@@ -6,7 +6,26 @@ assinados do funil, decide o acesso no servidor e entrega o plano semanal.
 
 - **Stack:** Next.js 16 (App Router), TypeScript, Tailwind v4, Postgres (Supabase em produção; PGlite embutido em dev e testes), zod.
 - **Catálogo do MVP:** 153 receitas (82 jantares, 72 deles veganos, 26 desses em até 20 min) e 108 exercícios, todos com ilustração original, todos publicados, bilíngues e válidos (`npm run content:validate`).
-- **Sem deploy:** esta branch não está ligada a nenhuma hospedagem. Nada aqui envia e-mails, notificações ou eventos para fora.
+- **Sem deploy:** o repositório não está ligado a nenhuma hospedagem. Nada aqui envia e-mails, notificações ou eventos para fora.
+
+## Para quem vai continuar (ligar checkout e banco de produção)
+
+O app roda inteiro no seu PC sem nenhuma conta: o banco vem embutido (PGlite) e se monta sozinho
+na primeira execução, com as 153 receitas e os 108 exercícios. Para ir ao ar faltam três coisas:
+
+1. **Banco de produção (Supabase).** Crie um projeto (o plano Free do Supabase serve para começar),
+   copie a connection string do *pooler* (porta 6543) para `DATABASE_URL` no `.env.local` e rode
+   `npm run db:migrate` e `npm run db:import`. `npm run db:counts` deve mostrar 153 e 108.
+2. **Checkout.** O checkout avisa o app pelo endpoint `POST /api/integration/events`, com o corpo
+   assinado em HMAC-SHA256 no cabeçalho `x-green-diet-signature`. O formato dos eventos, os
+   estados de acesso e exemplos estão em [`docs/integration-contract.md`](docs/integration-contract.md).
+   Gere o segredo com `openssl rand -hex 32` e coloque o mesmo valor em `FUNNEL_SIGNING_SECRET`
+   aqui e na plataforma de checkout (ou num pequeno webhook que traduza os eventos dela).
+   O acesso só é liberado por esse evento assinado, nunca pelo navegador.
+3. **Hospedagem.** Qualquer host de Next.js (por exemplo Vercel). Configure lá as variáveis de
+   produção listadas em [Variáveis de ambiente](#variáveis-de-ambiente), com `DEMO_MODE=false`.
+
+Nunca suba `.env.local` para o GitHub (o `.gitignore` já bloqueia).
 
 ## Rodar localmente
 
@@ -62,7 +81,7 @@ identificado como tal na tela.
 
 ```
 content/            catálogo: fontes do gerador, lotes JSON, validador, relatórios, guias
-  recipes/          12 lotes de receitas (JSON)        → PROVENANCE.md explica a origem
+  recipes/          2 lotes de receitas (JSON)        → PROVENANCE.md explica a origem
   exercises/        2 lotes de exercícios (JSON)
 supabase/migrations SQL com RLS por assinante
 src/proxy.ts        portão otimista + cabeçalhos de segurança (CSP, frame, referrer)
