@@ -78,7 +78,7 @@ async function postgresDriver(url: string): Promise<Driver> {
   };
 }
 
-const MIGRATIONS_DIR = path.join(process.cwd(), "supabase", "migrations");
+const MIGRATIONS_DIR = path.join(/*turbopackIgnore: true*/ process.cwd(), "supabase", "migrations");
 
 export async function migrate(d: Driver): Promise<string[]> {
   await d.exec("create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())");

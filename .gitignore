@@ -44,3 +44,6 @@ next-env.d.ts
 # local database (PGlite) and test artifacts
 /.data/
 /test-results/
+
+# local tooling
+/.claude/

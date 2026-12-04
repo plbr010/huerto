@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- dev-only review script */
 /** Print a deterministic sample of recipes, one per archetype prefix given, for human review. */
 import { readdirSync, readFileSync } from "node:fs";
 const all = readdirSync("content/recipes").flatMap((f) => JSON.parse(readFileSync(`content/recipes/${f}`, "utf8")));

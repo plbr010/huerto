@@ -6,7 +6,15 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "content:validate": "tsx content/scripts/validate.ts",
+    "db:migrate": "tsx scripts/db.ts migrate",
+    "db:import": "tsx scripts/db.ts import",
+    "db:counts": "tsx scripts/db.ts counts",
+    "assistant:cost": "tsx scripts/assistant-cost.ts",
+    "content:generate": "tsx content/scripts/generate-recipes.ts && tsx content/scripts/export-exercises.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

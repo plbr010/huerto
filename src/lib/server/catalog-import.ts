@@ -14,7 +14,7 @@ import type { Queryable } from "./db";
 const hash = (v: unknown) => crypto.createHash("sha256").update(JSON.stringify(v)).digest("hex").slice(0, 16);
 
 function readBatches(dir: string): unknown[] {
-  const abs = path.join(process.cwd(), dir);
+  const abs = path.join(/*turbopackIgnore: true*/ process.cwd(), dir);
   return fs
     .readdirSync(abs)
     .filter((f) => f.endsWith(".json"))

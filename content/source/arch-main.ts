@@ -18,7 +18,7 @@ function roastBlock(c: Ctx, vegIds: string[], vegMin: number, oil: string, spice
     `Precalienta el horno a [[oven:220]] y forra una bandeja grande con papel de horno.`,
     [],
   );
-  const t = parts(["a good drizzle of the oil", spices.length && E(spices), "salt and pepper"], ["un buen chorro de aceite", spices.length && S(spices), "sal y pimienta"]);
+  const t = parts(["a good drizzle of the oil", spices.length > 0 && E(spices), "salt and pepper"], ["un buen chorro de aceite", spices.length > 0 && S(spices), "sal y pimienta"]);
   c.step(
     `Spread ${E([...vegIds, ...panArom])} on the tray and toss with ${t.en}.`,
     `Reparte ${S([...vegIds, ...panArom])} en la bandeja y mézclalo todo con ${t.es}.`,
@@ -120,7 +120,7 @@ const grain_bowl: Archetype = {
     const dr = c.addLines(c.f.dressing); const fin = c.addLines(c.f.finish); const g = c.garnish();
     const g1 = c.grainText(gr);
     c.step(`Heat the oven to [[oven:210]]. ${g1.en}`, `Precalienta el horno a [[oven:210]]. ${g1.es}`, [gi], gr.min);
-    const t = parts(["a drizzle of the oil", sp.length && E(sp), "salt"], ["un chorro de aceite", sp.length && S(sp), "sal"]);
+    const t = parts(["a drizzle of the oil", sp.length > 0 && E(sp), "salt"], ["un chorro de aceite", sp.length > 0 && S(sp), "sal"]);
     c.step(
       `Toss ${E([a1])} with ${t.en}, spread on a lined tray and roast for ${v1.ops.roast} minutes, until tender and caramelized at the edges.`,
       `Mezcla ${S([a1])} con ${t.es}, repárte${agreeShort(a1, "l")} en una bandeja forrada y hornea ${v1.ops.roast} minutos, hasta que esté ${agreeShort(a1, "tiern")} y ${agreeShort(a1, "dorad")} por los bordes.`,
@@ -172,7 +172,7 @@ const warm_salad: Archetype = {
     const gin = c.addLines(ar.ginger), top = c.addLines(ar.top);
     const sp = c.addLines(c.f.spices); const oil = c.oil(0.75); c.seasoning();
     const dr = c.addLines(c.f.dressing); const fin = c.addLines(c.f.finish); const g = c.garnish();
-    const t = parts(["a drizzle of the oil", sp.length && E(sp), "salt and pepper"], ["un chorro de aceite", sp.length && S(sp), "sal y pimienta"]);
+    const t = parts(["a drizzle of the oil", sp.length > 0 && E(sp), "salt and pepper"], ["un chorro de aceite", sp.length > 0 && S(sp), "sal y pimienta"]);
     c.step(
       `Heat the oven to [[oven:210]]. Toss ${E([a1])} with ${t.en} and roast on a lined tray for ${v1.ops.roast} minutes.`,
       `Precalienta el horno a [[oven:210]]. Mezcla ${S([a1])} con ${t.es} y hornéalo en una bandeja forrada durante ${v1.ops.roast} minutos.`,

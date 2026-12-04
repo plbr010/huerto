@@ -21,6 +21,7 @@ import {
   type SignalLite,
 } from "../engine/plan";
 import { buildShoppingList } from "../engine/shopping";
+import { INGREDIENT_MAP } from "../../../content/source/ingredients";
 import { track, type EventName } from "./analytics";
 import { asService, asSubscriber, type Queryable } from "./db";
 
@@ -460,8 +461,8 @@ export async function saveCheckin(sid: string, c: CheckinInput) {
 
 export async function progress(sid: string, now: Date) {
   return asSubscriber(sid, async (q) => {
-    const checkins = await q.query<{ day: string; energy: number | null; mood: number | null; water_glasses: number | null; weight_kg: string | null }>(
-      "select day::text as day, energy, mood, water_glasses, weight_kg::text as weight_kg from checkins where subscriber_id = $1 and day > $2::date - 28 order by day",
+    const checkins = await q.query<{ day: string; energy: number | null; mood: number | null; water_glasses: number | null; weight_kg: string | null; note: string | null }>(
+      "select day::text as day, energy, mood, water_glasses, weight_kg::text as weight_kg, note from checkins where subscriber_id = $1 and day > $2::date - 28 order by day",
       [sid, now.toISOString().slice(0, 10)],
     );
     const weeks = await q.query<{ week_start: string; meals_done: number; meals_total: number; moves_done: number; moves_total: number }>(
@@ -580,6 +581,74 @@ export async function deleteAccount(sid: string) {
   await asService(async (q) => {
     await q.query("delete from subscribers where id = $1", [sid]);
   });
+}
+
+// ── Explore / search (shared by the Explore screen and the assistant) ─────────
+export interface ExploreQuery {
+  q?: string;
+  slot?: MealSlot;
+  maxMin?: number;
+  cuisine?: string;
+  tag?: string;
+  favoritesOnly?: boolean;
+  ingredient?: string;
+}
+
+const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+
+/** Recipes that pass the subscriber's hard filters, then the optional search filters. */
+export async function exploreRecipes(sid: string, query: ExploreQuery, lang: "en" | "es", offset = 0, limit = 24) {
+  const cat = await getCatalog();
+  const { p, h } = await asSubscriber(sid, async (q) => ({ p: toPrefs(await getProfile(q, sid)), h: await loadHistory(q, sid, weekStartOf(new Date())) }));
+  const terms = norm(query.q ?? "").split(/s+/).filter((t) => t.length > 1).slice(0, 6);
+  const out: Recipe[] = [];
+  for (const r of cat.recipes.values()) {
+    if (!passesHardFilters(r, p, h)) continue;
+    if (query.slot && !r.mealTypes.includes(query.slot)) continue;
+    if (query.maxMin && r.totalMin > query.maxMin) continue;
+    if (query.cuisine && r.cuisine !== query.cuisine) continue;
+    if (query.tag && !r.tags.includes(query.tag)) continue;
+    if (query.favoritesOnly && !h.favorites.has(r.id)) continue;
+    if (query.ingredient && !r.ingredients.some((i) => i.id === query.ingredient && !i.optional)) continue;
+    if (terms.length) {
+      const hay = norm([r.title[lang], r.title.en, r.cuisine, ...r.ingredients.map((i) => (INGREDIENT_MAP[i.id] ? INGREDIENT_MAP[i.id][lang] + " " + INGREDIENT_MAP[i.id].en : i.id))].join(" "));
+      if (!terms.every((t) => hay.includes(t))) continue;
+    }
+    out.push(r);
+  }
+  // Stable, explainable order: favourites, then higher ratings, then quicker.
+  out.sort((a, b) => Number(h.favorites.has(b.id)) - Number(h.favorites.has(a.id)) || (h.ratings.get(b.id) ?? 0) - (h.ratings.get(a.id) ?? 0) || a.totalMin - b.totalMin || a.id.localeCompare(b.id));
+  return { total: out.length, results: out.slice(offset, offset + limit), favorites: h.favorites };
+}
+
+export async function hiddenRecipes(sid: string) {
+  return asSubscriber(sid, async (q) => (await q.query<{ recipe_id: string }>("select recipe_id from hidden_recipes where subscriber_id = $1 order by created_at desc", [sid])).map((r) => r.recipe_id));
+}
+
+/** In-app reminders: which nudges apply right now (no external messages are ever sent). */
+export async function reminderState(sid: string, now: Date) {
+  return asSubscriber(sid, async (q) => {
+    const today = now.toISOString().slice(0, 10);
+    const [c] = await q.query("select 1 from checkins where subscriber_id = $1 and day = $2", [sid, today]);
+    const d = dayIndex(now);
+    // Sunday: review this week. Monday/Tuesday: review last week if it was planned and not reviewed.
+    let reviewWeek: string | null = null;
+    const thisWeek = weekStartOf(now);
+    const lastWeek = weekStartOf(new Date(now.getTime() - 7 * 86_400_000));
+    const candidate = d === 6 ? thisWeek : d <= 1 ? lastWeek : null;
+    if (candidate) {
+      const [pl] = await q.query("select 1 from plans where subscriber_id = $1 and week_start = $2", [sid, candidate]);
+      const [rv] = await q.query("select 1 from weekly_reviews where subscriber_id = $1 and week_start = $2", [sid, candidate]);
+      if (pl && !rv) reviewWeek = candidate;
+    }
+    return { checkedInToday: !!c, reviewWeek };
+  });
+}
+
+export async function getMovementItem(sid: string, id: string) {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const [row] = await asSubscriber(sid, (q) => q.query<MovementRow & { week_start: string }>("select id, day, session, status, week_start::text as week_start from movement_items where id = $1 and subscriber_id = $2", [id, sid]));
+  return row ?? null;
 }
 
 export { passesHardFilters };
