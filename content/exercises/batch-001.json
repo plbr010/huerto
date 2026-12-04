@@ -1,0 +1,3687 @@
+[
+  {
+    "id": "ex-sit-to-stand",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Chair Sit-to-Stand",
+      "es": "Levantarse de la silla"
+    },
+    "description": {
+      "en": "The everyday squat: stand up from a chair and sit back down with control.",
+      "es": "La sentadilla de todos los días: levantarte de una silla y volver a sentarte con control."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower"
+    ],
+    "pattern": "sit-to-stand",
+    "level": "beginner",
+    "equipment": [
+      "chair"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Sit near the front edge of a sturdy chair, feet flat and hip-width apart, arms crossed over your chest.",
+      "es": "Siéntate en el borde de una silla firme, con los pies apoyados a la anchura de las caderas y los brazos cruzados sobre el pecho."
+    },
+    "steps": [
+      {
+        "en": "Lean your chest slightly forward over your feet.",
+        "es": "Inclina un poco el pecho hacia delante, por encima de los pies."
+      },
+      {
+        "en": "Press through your whole foot to stand up tall, squeezing your glutes at the top.",
+        "es": "Empuja con todo el pie para ponerte de pie y aprieta los glúteos arriba."
+      },
+      {
+        "en": "Push your hips back and lower slowly until you touch the seat, then repeat.",
+        "es": "Lleva la cadera hacia atrás y baja despacio hasta rozar el asiento; repite."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 8
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Dropping into the chair instead of lowering slowly.",
+        "es": "Dejarse caer en la silla en lugar de bajar despacio."
+      },
+      {
+        "en": "Knees caving inward as you stand.",
+        "es": "Meter las rodillas hacia dentro al levantarte."
+      }
+    ],
+    "easier": null,
+    "harder": "ex-bodyweight-squat",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-bodyweight-squat",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Bodyweight Squat",
+      "es": "Sentadilla con el peso corporal"
+    },
+    "description": {
+      "en": "A foundational lower-body move for thighs and glutes.",
+      "es": "Un movimiento básico para muslos y glúteos."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower"
+    ],
+    "pattern": "bodyweight-squat",
+    "level": "beginner",
+    "equipment": [
+      "none"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Stand with feet a little wider than hip-width, toes turned slightly out, arms in front of you.",
+      "es": "De pie, con los pies algo más abiertos que las caderas, las puntas un poco hacia fuera y los brazos al frente."
+    },
+    "steps": [
+      {
+        "en": "Push your hips back and bend your knees as if sitting into a chair.",
+        "es": "Lleva la cadera atrás y flexiona las rodillas como si fueras a sentarte."
+      },
+      {
+        "en": "Lower until your thighs are about parallel to the floor, or as low as feels comfortable.",
+        "es": "Baja hasta que los muslos queden más o menos paralelos al suelo, o hasta donde te resulte cómodo."
+      },
+      {
+        "en": "Drive through your heels to return to standing.",
+        "es": "Empuja con los talones para volver a subir."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 10
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Heels lifting off the floor.",
+        "es": "Levantar los talones del suelo."
+      },
+      {
+        "en": "Rounding the lower back at the bottom.",
+        "es": "Redondear la zona lumbar abajo."
+      }
+    ],
+    "easier": "ex-sit-to-stand",
+    "harder": "ex-goblet-squat",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-wide-stance-squat",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Wide-Stance Squat",
+      "es": "Sentadilla con piernas abiertas"
+    },
+    "description": {
+      "en": "A wider stance that works the inner thighs and hips.",
+      "es": "Una postura más abierta que trabaja la cara interna de los muslos y las caderas."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower",
+      "hips"
+    ],
+    "pattern": "wide-stance-squat",
+    "level": "beginner",
+    "equipment": [
+      "none"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Stand with feet wide, toes pointing out at about 45 degrees, hands together at your chest.",
+      "es": "De pie, con los pies muy separados y las puntas hacia fuera a unos 45 grados, con las manos juntas en el pecho."
+    },
+    "steps": [
+      {
+        "en": "Keeping your chest tall, bend your knees in the direction of your toes.",
+        "es": "Con el pecho erguido, flexiona las rodillas en la misma dirección que las puntas de los pies."
+      },
+      {
+        "en": "Lower until you feel a stretch in your inner thighs.",
+        "es": "Baja hasta notar estiramiento en la cara interna de los muslos."
+      },
+      {
+        "en": "Squeeze your glutes to stand back up.",
+        "es": "Aprieta los glúteos para volver a subir."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 10
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Knees falling inside the line of the toes.",
+        "es": "Dejar que las rodillas caigan por dentro de la línea de los pies."
+      }
+    ],
+    "easier": "ex-sit-to-stand",
+    "harder": "ex-cossack-squat",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-goblet-squat",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Goblet Squat",
+      "es": "Sentadilla goblet"
+    },
+    "description": {
+      "en": "A squat holding one weight at your chest, which helps you stay upright.",
+      "es": "Una sentadilla sujetando un peso en el pecho, que te ayuda a mantener el tronco erguido."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower",
+      "core"
+    ],
+    "pattern": "goblet-squat",
+    "level": "intermediate",
+    "equipment": [
+      "dumbbells"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Hold one dumbbell vertically against your chest with both hands, feet slightly wider than hips.",
+      "es": "Sujeta una mancuerna en vertical contra el pecho con las dos manos, con los pies algo más abiertos que las caderas."
+    },
+    "steps": [
+      {
+        "en": "Brace your core and sit your hips down between your heels.",
+        "es": "Activa el abdomen y baja la cadera entre los talones."
+      },
+      {
+        "en": "Keep the weight close and your elbows pointing down.",
+        "es": "Mantén el peso pegado al cuerpo y los codos apuntando hacia abajo."
+      },
+      {
+        "en": "Stand up by pushing the floor away.",
+        "es": "Sube empujando el suelo con los pies."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 10
+    },
+    "restSec": 60,
+    "mistakes": [
+      {
+        "en": "Letting the weight pull your chest forward.",
+        "es": "Dejar que el peso te tire del pecho hacia delante."
+      }
+    ],
+    "easier": "ex-bodyweight-squat",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-split-squat",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Split Squat",
+      "es": "Sentadilla en zancada estática"
+    },
+    "description": {
+      "en": "A stationary lunge that builds single-leg strength without stepping.",
+      "es": "Una zancada sin desplazamiento que fortalece cada pierna por separado."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower"
+    ],
+    "pattern": "split-squat",
+    "level": "beginner",
+    "equipment": [
+      "none"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Stand in a long stride: one foot forward, the other back on the ball of the foot. Hold a wall or chair if needed.",
+      "es": "Colócate en zancada larga: un pie delante y el otro detrás, apoyado en la punta. Apóyate en una pared o silla si lo necesitas."
+    },
+    "steps": [
+      {
+        "en": "Lower straight down, bending both knees.",
+        "es": "Baja en vertical flexionando las dos rodillas."
+      },
+      {
+        "en": "Stop when your back knee is a few centimeters above the floor.",
+        "es": "Para cuando la rodilla de atrás esté a pocos centímetros del suelo."
+      },
+      {
+        "en": "Push through your front foot to rise. Finish all reps, then switch sides.",
+        "es": "Empuja con el pie de delante para subir. Haz todas las repeticiones y cambia de lado."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 8,
+      "perSide": true
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Front knee drifting far past the toes with the heel lifting.",
+        "es": "Llevar la rodilla delantera muy por delante de la punta y levantar el talón."
+      }
+    ],
+    "easier": "ex-sit-to-stand",
+    "harder": "ex-rear-foot-elevated-split-squat",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-reverse-lunge",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Reverse Lunge",
+      "es": "Zancada hacia atrás"
+    },
+    "description": {
+      "en": "Stepping back is kinder to the knees than stepping forward.",
+      "es": "Dar el paso hacia atrás es más amable con las rodillas que hacerlo hacia delante."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower"
+    ],
+    "pattern": "reverse-lunge",
+    "level": "beginner",
+    "equipment": [
+      "none"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Stand tall with feet hip-width apart, hands on hips.",
+      "es": "De pie, erguido, con los pies a la anchura de las caderas y las manos en la cintura."
+    },
+    "steps": [
+      {
+        "en": "Take a long step back with one foot.",
+        "es": "Da un paso largo hacia atrás con un pie."
+      },
+      {
+        "en": "Lower until both knees are bent at about 90 degrees.",
+        "es": "Baja hasta que ambas rodillas formen un ángulo de unos 90 grados."
+      },
+      {
+        "en": "Push through the front heel to bring the back foot in. Alternate legs.",
+        "es": "Empuja con el talón de delante para recoger el pie de atrás. Alterna las piernas."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 8,
+      "perSide": true
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Taking too short a step, which crowds the front knee.",
+        "es": "Dar un paso demasiado corto, lo que carga la rodilla delantera."
+      }
+    ],
+    "easier": "ex-split-squat",
+    "harder": "ex-forward-lunge",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-forward-lunge",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Forward Lunge",
+      "es": "Zancada hacia delante"
+    },
+    "description": {
+      "en": "A dynamic lunge that challenges balance and deceleration.",
+      "es": "Una zancada dinámica que pone a prueba el equilibrio y la frenada."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower"
+    ],
+    "pattern": "forward-lunge",
+    "level": "intermediate",
+    "equipment": [
+      "none"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Stand tall, feet together, arms relaxed.",
+      "es": "De pie, erguido, con los pies juntos y los brazos relajados."
+    },
+    "steps": [
+      {
+        "en": "Step forward with one leg and land heel first.",
+        "es": "Da un paso al frente con una pierna y apoya primero el talón."
+      },
+      {
+        "en": "Lower your back knee towards the floor, torso upright.",
+        "es": "Baja la rodilla de atrás hacia el suelo con el tronco erguido."
+      },
+      {
+        "en": "Push off the front foot to return. Alternate legs.",
+        "es": "Empuja con el pie de delante para volver. Alterna las piernas."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 8,
+      "perSide": true
+    },
+    "restSec": 60,
+    "mistakes": [
+      {
+        "en": "Leaning the torso forward over the front knee.",
+        "es": "Inclinar el tronco hacia delante sobre la rodilla."
+      }
+    ],
+    "easier": "ex-reverse-lunge",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-lateral-lunge",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Lateral Lunge",
+      "es": "Zancada lateral"
+    },
+    "description": {
+      "en": "A side-to-side lunge for hips, glutes and inner thighs.",
+      "es": "Una zancada hacia los lados para caderas, glúteos y aductores."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower",
+      "hips"
+    ],
+    "pattern": "lateral-lunge",
+    "level": "intermediate",
+    "equipment": [
+      "none"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Stand with feet together, hands clasped at your chest.",
+      "es": "De pie, con los pies juntos y las manos unidas en el pecho."
+    },
+    "steps": [
+      {
+        "en": "Take a wide step to the side.",
+        "es": "Da un paso amplio hacia un lado."
+      },
+      {
+        "en": "Bend the stepping knee and push your hips back, keeping the other leg straight.",
+        "es": "Flexiona la rodilla de ese lado y lleva la cadera atrás, con la otra pierna estirada."
+      },
+      {
+        "en": "Push off to return to the center. Alternate sides.",
+        "es": "Empuja para volver al centro. Alterna los lados."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 8,
+      "perSide": true
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Bending the straight leg.",
+        "es": "Doblar la pierna que debe quedar estirada."
+      },
+      {
+        "en": "Letting the bent knee collapse inward.",
+        "es": "Dejar que la rodilla flexionada se vaya hacia dentro."
+      }
+    ],
+    "easier": "ex-wide-stance-squat",
+    "harder": "ex-cossack-squat",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-curtsy-lunge",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Curtsy Lunge",
+      "es": "Zancada cruzada"
+    },
+    "description": {
+      "en": "A diagonal lunge that targets the side of the glutes.",
+      "es": "Una zancada en diagonal que trabaja la parte lateral de los glúteos."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower",
+      "hips"
+    ],
+    "pattern": "curtsy-lunge",
+    "level": "intermediate",
+    "equipment": [
+      "none"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Stand with feet hip-width apart, hands on hips.",
+      "es": "De pie, con los pies a la anchura de las caderas y las manos en la cintura."
+    },
+    "steps": [
+      {
+        "en": "Step one foot back and across behind the other.",
+        "es": "Lleva un pie hacia atrás cruzándolo por detrás del otro."
+      },
+      {
+        "en": "Bend both knees, keeping hips facing forward.",
+        "es": "Flexiona las dos rodillas manteniendo la cadera mirando al frente."
+      },
+      {
+        "en": "Return to start and switch sides.",
+        "es": "Vuelve al inicio y cambia de lado."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 8,
+      "perSide": true
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Twisting the hips to the side.",
+        "es": "Girar la cadera hacia el lado."
+      }
+    ],
+    "easier": "ex-reverse-lunge",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-rear-foot-elevated-split-squat",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Rear-Foot-Elevated Split Squat",
+      "es": "Sentadilla búlgara"
+    },
+    "description": {
+      "en": "A demanding single-leg squat with the back foot on a chair.",
+      "es": "Una sentadilla exigente a una pierna con el pie de atrás sobre una silla."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower"
+    ],
+    "pattern": "rear-foot-elevated-split-squat",
+    "level": "advanced",
+    "equipment": [
+      "chair"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Stand about a stride in front of a chair, facing away. Rest the top of one foot on the seat.",
+      "es": "Colócate a un paso largo de una silla, de espaldas a ella, y apoya el empeine de un pie en el asiento."
+    },
+    "steps": [
+      {
+        "en": "Lower your back knee towards the floor, keeping your weight on the front foot.",
+        "es": "Baja la rodilla de atrás hacia el suelo con el peso en el pie de delante."
+      },
+      {
+        "en": "Go as deep as you control comfortably.",
+        "es": "Baja hasta donde mantengas el control con comodidad."
+      },
+      {
+        "en": "Drive up through the front heel. Finish one side, then switch.",
+        "es": "Sube empujando con el talón de delante. Termina un lado y cambia."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 6,
+      "perSide": true
+    },
+    "restSec": 75,
+    "mistakes": [
+      {
+        "en": "Standing too close to the chair.",
+        "es": "Colocarse demasiado cerca de la silla."
+      },
+      {
+        "en": "Pushing off with the back leg.",
+        "es": "Impulsarse con la pierna de atrás."
+      }
+    ],
+    "easier": "ex-split-squat",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-cossack-squat",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Cossack Squat",
+      "es": "Sentadilla cosaca"
+    },
+    "description": {
+      "en": "A deep side squat that builds strength and hip mobility together.",
+      "es": "Una sentadilla lateral profunda que une fuerza y movilidad de cadera."
+    },
+    "category": "mobility",
+    "bodyFocus": [
+      "lower",
+      "hips"
+    ],
+    "pattern": "cossack-squat",
+    "level": "advanced",
+    "equipment": [
+      "none"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Stand with feet very wide, toes slightly out.",
+      "es": "De pie, con los pies muy separados y las puntas ligeramente hacia fuera."
+    },
+    "steps": [
+      {
+        "en": "Shift your weight to one side and bend that knee deeply.",
+        "es": "Lleva el peso a un lado y flexiona mucho esa rodilla."
+      },
+      {
+        "en": "Let the other leg straighten, toes pointing up.",
+        "es": "Deja que la otra pierna se estire con la punta hacia arriba."
+      },
+      {
+        "en": "Push back through the center to the other side.",
+        "es": "Vuelve por el centro hacia el otro lado."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 6,
+      "perSide": true
+    },
+    "restSec": 60,
+    "mistakes": [
+      {
+        "en": "Lifting the heel of the bent leg.",
+        "es": "Levantar el talón de la pierna flexionada."
+      }
+    ],
+    "easier": "ex-lateral-lunge",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-glute-bridge",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Glute Bridge",
+      "es": "Puente de glúteos"
+    },
+    "description": {
+      "en": "Lifts the hips from the floor to strengthen glutes and the back of the legs.",
+      "es": "Elevar la cadera desde el suelo para fortalecer glúteos y la parte posterior de las piernas."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "hips",
+      "lower"
+    ],
+    "pattern": "glute-bridge",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie on your back, knees bent, feet flat and hip-width apart, arms by your sides.",
+      "es": "Túmbate boca arriba con las rodillas flexionadas, los pies apoyados a la anchura de las caderas y los brazos a los lados."
+    },
+    "steps": [
+      {
+        "en": "Press your heels into the floor and squeeze your glutes.",
+        "es": "Presiona los talones contra el suelo y aprieta los glúteos."
+      },
+      {
+        "en": "Lift your hips until your body forms a line from knees to shoulders.",
+        "es": "Eleva la cadera hasta formar una línea de rodillas a hombros."
+      },
+      {
+        "en": "Pause for a second, then lower slowly.",
+        "es": "Mantén un segundo y baja despacio."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 12
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Arching the lower back instead of using the glutes.",
+        "es": "Arquear la zona lumbar en lugar de usar los glúteos."
+      }
+    ],
+    "easier": null,
+    "harder": "ex-single-leg-bridge",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-single-leg-bridge",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Single-Leg Glute Bridge",
+      "es": "Puente de glúteos a una pierna"
+    },
+    "description": {
+      "en": "A bridge on one leg to work each side on its own.",
+      "es": "Un puente apoyado en una pierna para trabajar cada lado por separado."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "hips"
+    ],
+    "pattern": "single-leg-bridge",
+    "level": "intermediate",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie on your back, one foot flat, the other leg straight and lifted to knee height.",
+      "es": "Túmbate boca arriba con un pie apoyado y la otra pierna estirada y elevada a la altura de la rodilla."
+    },
+    "steps": [
+      {
+        "en": "Push through the planted heel to lift your hips.",
+        "es": "Empuja con el talón apoyado para elevar la cadera."
+      },
+      {
+        "en": "Keep your hips level, without dropping to one side.",
+        "es": "Mantén la cadera nivelada, sin que caiga hacia un lado."
+      },
+      {
+        "en": "Lower with control. Complete all reps, then switch legs.",
+        "es": "Baja con control. Haz todas las repeticiones y cambia de pierna."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 8,
+      "perSide": true
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Hips tilting towards the lifted leg.",
+        "es": "Dejar que la cadera se incline hacia la pierna elevada."
+      }
+    ],
+    "easier": "ex-glute-bridge",
+    "harder": "ex-hip-thrust-chair",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-bridge-march",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Bridge March",
+      "es": "Puente con marcha"
+    },
+    "description": {
+      "en": "Hold a bridge and alternate lifting each foot to train hip stability.",
+      "es": "Mantén el puente y alterna la elevación de cada pie para entrenar la estabilidad de cadera."
+    },
+    "category": "stability",
+    "bodyFocus": [
+      "hips",
+      "core"
+    ],
+    "pattern": "bridge-march",
+    "level": "intermediate",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lift into a glute bridge position.",
+      "es": "Sube a la posición de puente de glúteos."
+    },
+    "steps": [
+      {
+        "en": "Keeping your hips high and level, lift one foot a few centimeters.",
+        "es": "Con la cadera alta y nivelada, levanta un pie unos centímetros."
+      },
+      {
+        "en": "Set it down and lift the other foot.",
+        "es": "Apóyalo y levanta el otro."
+      },
+      {
+        "en": "Keep alternating slowly.",
+        "es": "Sigue alternando despacio."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 10
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Hips dipping each time a foot lifts.",
+        "es": "Dejar caer la cadera cada vez que se levanta un pie."
+      }
+    ],
+    "easier": "ex-glute-bridge",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-hip-thrust-chair",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Hip Thrust (Sofa or Chair)",
+      "es": "Hip thrust apoyado en sofá o silla"
+    },
+    "description": {
+      "en": "A bridge with your upper back raised, for a bigger range of motion.",
+      "es": "Un puente con la parte alta de la espalda elevada, para un recorrido mayor."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "hips"
+    ],
+    "pattern": "hip-thrust-chair",
+    "level": "intermediate",
+    "equipment": [
+      "chair"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Sit on the floor with your shoulder blades against the edge of a sofa or stable chair, knees bent, feet flat.",
+      "es": "Siéntate en el suelo con los omóplatos apoyados en el borde de un sofá o una silla estable, las rodillas flexionadas y los pies apoyados."
+    },
+    "steps": [
+      {
+        "en": "Tuck your chin slightly and drive through your heels.",
+        "es": "Mete un poco la barbilla y empuja con los talones."
+      },
+      {
+        "en": "Lift your hips until your torso is level with your thighs.",
+        "es": "Eleva la cadera hasta que el tronco quede alineado con los muslos."
+      },
+      {
+        "en": "Lower until your hips almost touch the floor.",
+        "es": "Baja hasta que la cadera casi toque el suelo."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 10
+    },
+    "restSec": 60,
+    "mistakes": [
+      {
+        "en": "Pushing through the toes.",
+        "es": "Empujar con las puntas de los pies."
+      },
+      {
+        "en": "Over-arching at the top.",
+        "es": "Arquear demasiado la espalda arriba."
+      }
+    ],
+    "easier": "ex-glute-bridge",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-wall-sit",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Wall Sit",
+      "es": "Sentadilla isométrica en la pared"
+    },
+    "description": {
+      "en": "A held squat against a wall that builds thigh endurance.",
+      "es": "Una sentadilla mantenida contra la pared que trabaja la resistencia de los muslos."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower"
+    ],
+    "pattern": "wall-sit",
+    "level": "beginner",
+    "equipment": [
+      "wall"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Stand with your back against a wall, feet about 50 cm in front.",
+      "es": "De pie, con la espalda apoyada en la pared y los pies a unos 50 cm de ella."
+    },
+    "steps": [
+      {
+        "en": "Slide down until your knees are bent to a comfortable angle (up to 90 degrees).",
+        "es": "Desliza la espalda hacia abajo hasta flexionar las rodillas a un ángulo cómodo (como mucho 90 grados)."
+      },
+      {
+        "en": "Hold, breathing steadily.",
+        "es": "Mantén la posición respirando con calma."
+      },
+      {
+        "en": "Slide back up to finish.",
+        "es": "Vuelve a subir deslizando la espalda."
+      }
+    ],
+    "dose": {
+      "kind": "time",
+      "sets": 3,
+      "seconds": 30
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Holding your breath.",
+        "es": "Contener la respiración."
+      },
+      {
+        "en": "Knees drifting in front of the toes.",
+        "es": "Dejar que las rodillas pasen por delante de las puntas."
+      }
+    ],
+    "easier": "ex-sit-to-stand",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-calf-raise",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Calf Raise",
+      "es": "Elevación de talones"
+    },
+    "description": {
+      "en": "Rise onto your toes to strengthen your calves and ankles.",
+      "es": "Subir de puntillas para fortalecer gemelos y tobillos."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower"
+    ],
+    "pattern": "calf-raise",
+    "level": "beginner",
+    "equipment": [
+      "none"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Stand tall, feet hip-width apart, with a hand on a wall for balance.",
+      "es": "De pie, erguido, con los pies a la anchura de las caderas y una mano en la pared para equilibrarte."
+    },
+    "steps": [
+      {
+        "en": "Press through the balls of your feet to lift your heels as high as you can.",
+        "es": "Empuja con la parte delantera del pie para subir los talones todo lo que puedas."
+      },
+      {
+        "en": "Pause at the top.",
+        "es": "Mantén un instante arriba."
+      },
+      {
+        "en": "Lower slowly.",
+        "es": "Baja despacio."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 15
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Bouncing quickly instead of controlling the lowering.",
+        "es": "Rebotar rápido en lugar de controlar la bajada."
+      }
+    ],
+    "easier": null,
+    "harder": "ex-single-leg-calf-raise",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-single-leg-calf-raise",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Single-Leg Calf Raise",
+      "es": "Elevación de talón a una pierna"
+    },
+    "description": {
+      "en": "A calf raise on one foot for more load and ankle control.",
+      "es": "Elevación de talón sobre un pie, con más carga y control del tobillo."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower"
+    ],
+    "pattern": "single-leg-calf-raise",
+    "level": "intermediate",
+    "equipment": [
+      "wall"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Stand on one foot next to a wall, fingertips touching it, the other foot hooked behind your ankle.",
+      "es": "De pie sobre un pie junto a una pared, con la yema de los dedos apoyada en ella y el otro pie detrás del tobillo."
+    },
+    "steps": [
+      {
+        "en": "Rise as high as you can onto the ball of your foot.",
+        "es": "Sube todo lo que puedas sobre la parte delantera del pie."
+      },
+      {
+        "en": "Lower over three seconds.",
+        "es": "Baja en tres segundos."
+      },
+      {
+        "en": "Finish all reps and switch sides.",
+        "es": "Haz todas las repeticiones y cambia de lado."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 10,
+      "perSide": true
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Rolling onto the outside of the foot.",
+        "es": "Apoyarse en el borde externo del pie."
+      }
+    ],
+    "easier": "ex-calf-raise",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-tibialis-raise",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Wall Toe Raise",
+      "es": "Elevación de puntas en la pared"
+    },
+    "description": {
+      "en": "Strengthens the front of the shin, which helps with walking and stairs.",
+      "es": "Fortalece la parte delantera de la espinilla, útil para caminar y subir escaleras."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower"
+    ],
+    "pattern": "tibialis-raise",
+    "level": "beginner",
+    "equipment": [
+      "wall"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lean your back against a wall with your heels about a foot-length away.",
+      "es": "Apoya la espalda en la pared con los talones a un pie de distancia de ella."
+    },
+    "steps": [
+      {
+        "en": "Keeping your legs straight, lift your toes towards your shins.",
+        "es": "Con las piernas estiradas, sube las puntas de los pies hacia las espinillas."
+      },
+      {
+        "en": "Pause, then lower slowly without slapping the floor.",
+        "es": "Mantén y baja despacio, sin golpear el suelo."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 15
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Bending the knees to cheat the lift.",
+        "es": "Doblar las rodillas para hacer trampa."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-step-up",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Step-Up",
+      "es": "Subida al escalón"
+    },
+    "description": {
+      "en": "Step onto a stair or sturdy step, like climbing with purpose.",
+      "es": "Subir a un escalón o banco firme, como subir escaleras con intención."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower"
+    ],
+    "pattern": "step-up",
+    "level": "beginner",
+    "equipment": [
+      "step"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Stand facing the bottom stair or a sturdy step, a rail or wall within reach.",
+      "es": "De pie frente al primer peldaño o a un escalón firme, con una barandilla o pared a mano."
+    },
+    "steps": [
+      {
+        "en": "Place one whole foot on the step.",
+        "es": "Apoya un pie entero en el escalón."
+      },
+      {
+        "en": "Press through that foot to stand up on the step, bringing the other foot up.",
+        "es": "Empuja con ese pie para subir y lleva el otro pie arriba."
+      },
+      {
+        "en": "Step down with control, leading with the same leg. Switch after each set.",
+        "es": "Baja con control empezando por la misma pierna. Cambia de pierna en cada serie."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 8,
+      "perSide": true
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Pushing off the bottom foot instead of the top one.",
+        "es": "Impulsarse con el pie de abajo en lugar del de arriba."
+      }
+    ],
+    "easier": "ex-sit-to-stand",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-romanian-deadlift",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Dumbbell Romanian Deadlift",
+      "es": "Peso muerto rumano con mancuernas"
+    },
+    "description": {
+      "en": "A hip hinge that strengthens hamstrings, glutes and back.",
+      "es": "Una bisagra de cadera que fortalece isquiotibiales, glúteos y espalda."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "lower",
+      "back"
+    ],
+    "pattern": "romanian-deadlift",
+    "level": "intermediate",
+    "equipment": [
+      "dumbbells"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Stand with feet hip-width, a dumbbell in each hand in front of your thighs, knees soft.",
+      "es": "De pie, con los pies a la anchura de las caderas, una mancuerna en cada mano delante de los muslos y las rodillas algo flexionadas."
+    },
+    "steps": [
+      {
+        "en": "Push your hips back, sliding the weights down your thighs with a flat back.",
+        "es": "Lleva la cadera atrás deslizando las mancuernas por los muslos con la espalda recta."
+      },
+      {
+        "en": "Lower until you feel a stretch in the back of your legs, around mid-shin.",
+        "es": "Baja hasta notar estiramiento en la parte posterior de las piernas, a media espinilla."
+      },
+      {
+        "en": "Squeeze your glutes and stand tall.",
+        "es": "Aprieta los glúteos y vuelve a subir."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 10
+    },
+    "restSec": 60,
+    "mistakes": [
+      {
+        "en": "Rounding the back to reach lower.",
+        "es": "Redondear la espalda para bajar más."
+      },
+      {
+        "en": "Turning it into a squat by bending the knees a lot.",
+        "es": "Convertirlo en sentadilla doblando mucho las rodillas."
+      }
+    ],
+    "easier": "ex-hip-hinge",
+    "harder": "ex-single-leg-rdl",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-hip-hinge",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Bodyweight Hip Hinge",
+      "es": "Bisagra de cadera sin peso"
+    },
+    "description": {
+      "en": "Learn to bend from the hips, the pattern behind safe lifting.",
+      "es": "Aprende a flexionarte desde la cadera, la base para levantar peso con seguridad."
+    },
+    "category": "mobility",
+    "bodyFocus": [
+      "hips",
+      "back"
+    ],
+    "pattern": "hip-hinge",
+    "level": "beginner",
+    "equipment": [
+      "none"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Stand with feet hip-width, hands on the front of your hips.",
+      "es": "De pie, con los pies a la anchura de las caderas y las manos en la parte delantera de la cadera."
+    },
+    "steps": [
+      {
+        "en": "Push your hips back as if closing a drawer with your bottom.",
+        "es": "Lleva la cadera atrás como si cerraras un cajón con los glúteos."
+      },
+      {
+        "en": "Let your chest tip forward with a long, flat back.",
+        "es": "Deja que el pecho se incline hacia delante con la espalda larga y recta."
+      },
+      {
+        "en": "Drive your hips forward to stand.",
+        "es": "Empuja la cadera hacia delante para subir."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 10
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Bending the knees instead of moving the hips back.",
+        "es": "Doblar las rodillas en lugar de llevar la cadera atrás."
+      }
+    ],
+    "easier": null,
+    "harder": "ex-romanian-deadlift",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-single-leg-rdl",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Single-Leg Romanian Deadlift",
+      "es": "Peso muerto rumano a una pierna"
+    },
+    "description": {
+      "en": "A hinge on one leg that trains balance and the back of the hip.",
+      "es": "Una bisagra sobre una pierna que entrena el equilibrio y la parte posterior de la cadera."
+    },
+    "category": "balance",
+    "bodyFocus": [
+      "lower",
+      "hips"
+    ],
+    "pattern": "single-leg-rdl",
+    "level": "advanced",
+    "equipment": [
+      "none"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Stand on one leg with a soft knee, arms by your sides.",
+      "es": "De pie sobre una pierna con la rodilla algo flexionada y los brazos a los lados."
+    },
+    "steps": [
+      {
+        "en": "Hinge forward at the hip while the free leg reaches straight back.",
+        "es": "Inclínate desde la cadera mientras la pierna libre se estira hacia atrás."
+      },
+      {
+        "en": "Keep your hips square to the floor.",
+        "es": "Mantén la cadera paralela al suelo."
+      },
+      {
+        "en": "Return to standing. Finish the set, then switch legs.",
+        "es": "Vuelve a la posición inicial. Termina la serie y cambia de pierna."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 6,
+      "perSide": true
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Opening the hip of the lifted leg towards the ceiling.",
+        "es": "Abrir la cadera de la pierna elevada hacia el techo."
+      }
+    ],
+    "easier": "ex-romanian-deadlift",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-band-lateral-walk",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Band Lateral Walk",
+      "es": "Pasos laterales con banda"
+    },
+    "description": {
+      "en": "Side steps against a band to wake up the outer hips.",
+      "es": "Pasos laterales contra una banda para activar la parte externa de la cadera."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "hips"
+    ],
+    "pattern": "band-lateral-walk",
+    "level": "beginner",
+    "equipment": [
+      "resistance_band"
+    ],
+    "impact": "low",
+    "startPosition": {
+      "en": "Place a loop band just above your knees, feet hip-width, in a quarter squat.",
+      "es": "Coloca una banda cerrada justo por encima de las rodillas, con los pies a la anchura de las caderas y en un cuarto de sentadilla."
+    },
+    "steps": [
+      {
+        "en": "Step sideways with one foot, keeping tension on the band.",
+        "es": "Da un paso lateral con un pie, manteniendo la tensión de la banda."
+      },
+      {
+        "en": "Bring the other foot halfway in.",
+        "es": "Acerca el otro pie hasta la mitad."
+      },
+      {
+        "en": "Take all steps one way, then return.",
+        "es": "Da todos los pasos hacia un lado y vuelve."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 10,
+      "perSide": true
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Letting the knees fall inward.",
+        "es": "Dejar que las rodillas se cierren hacia dentro."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-clamshell",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Clamshell",
+      "es": "Almeja"
+    },
+    "description": {
+      "en": "A small hip rotation lying on your side that strengthens the deep glutes.",
+      "es": "Una pequeña rotación de cadera tumbado de lado que fortalece los glúteos profundos."
+    },
+    "category": "stability",
+    "bodyFocus": [
+      "hips"
+    ],
+    "pattern": "clamshell",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie on your side, hips and knees bent, heels together, head resting on your arm.",
+      "es": "Túmbate de lado con caderas y rodillas flexionadas, los talones juntos y la cabeza apoyada en el brazo."
+    },
+    "steps": [
+      {
+        "en": "Keeping your feet together, lift your top knee.",
+        "es": "Con los pies juntos, levanta la rodilla de arriba."
+      },
+      {
+        "en": "Stop before your pelvis rolls back.",
+        "es": "Para antes de que la pelvis gire hacia atrás."
+      },
+      {
+        "en": "Lower slowly. Finish the set and switch sides.",
+        "es": "Baja despacio. Termina la serie y cambia de lado."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 12,
+      "perSide": true
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Rolling the hips backwards to lift higher.",
+        "es": "Girar la cadera hacia atrás para subir más."
+      }
+    ],
+    "easier": null,
+    "harder": "ex-band-lateral-walk",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-side-leg-raise",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Side-Lying Leg Raise",
+      "es": "Elevación lateral de pierna tumbado"
+    },
+    "description": {
+      "en": "Lifts the top leg to strengthen the side of the hip.",
+      "es": "Elevar la pierna de arriba para fortalecer el lateral de la cadera."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "hips"
+    ],
+    "pattern": "side-leg-raise",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie on your side, legs straight and stacked, bottom knee bent slightly for support.",
+      "es": "Túmbate de lado con las piernas estiradas una sobre otra y la rodilla de abajo algo flexionada para apoyarte."
+    },
+    "steps": [
+      {
+        "en": "Lift the top leg to about hip height, toes facing forward.",
+        "es": "Sube la pierna de arriba hasta la altura de la cadera, con la punta mirando al frente."
+      },
+      {
+        "en": "Lower slowly without resting it.",
+        "es": "Baja despacio sin llegar a apoyarla."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 12,
+      "perSide": true
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Turning the toes up towards the ceiling.",
+        "es": "Girar la punta del pie hacia el techo."
+      }
+    ],
+    "easier": "ex-clamshell",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-quadruped-hip-extension",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Kneeling Kickback",
+      "es": "Patada de glúteo en cuadrupedia"
+    },
+    "description": {
+      "en": "From hands and knees, press one foot towards the ceiling.",
+      "es": "Desde cuadrupedia, empuja un pie hacia el techo."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "hips"
+    ],
+    "pattern": "quadruped-hip-extension",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Kneel on all fours, hands under shoulders, knees under hips.",
+      "es": "Ponte a cuatro patas con las manos bajo los hombros y las rodillas bajo la cadera."
+    },
+    "steps": [
+      {
+        "en": "Keeping the knee bent, lift one foot towards the ceiling until the thigh is level with your back.",
+        "es": "Con la rodilla flexionada, sube un pie hacia el techo hasta que el muslo quede a la altura de la espalda."
+      },
+      {
+        "en": "Lower without touching the floor. Switch after the set.",
+        "es": "Baja sin tocar el suelo. Cambia de lado al terminar la serie."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 12,
+      "perSide": true
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Arching the lower back to lift higher.",
+        "es": "Arquear la zona lumbar para subir más."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-fire-hydrant",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Fire Hydrant",
+      "es": "Apertura de cadera en cuadrupedia"
+    },
+    "description": {
+      "en": "Lift a bent leg out to the side from all fours to work the hip.",
+      "es": "Abrir una pierna flexionada hacia el lado desde cuadrupedia para trabajar la cadera."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "hips"
+    ],
+    "pattern": "fire-hydrant",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Kneel on all fours with a long, neutral spine.",
+      "es": "Ponte a cuatro patas con la columna larga y neutra."
+    },
+    "steps": [
+      {
+        "en": "Lift one bent leg out to the side, keeping the knee at 90 degrees.",
+        "es": "Abre hacia el lado una pierna flexionada, con la rodilla a 90 grados."
+      },
+      {
+        "en": "Go only as high as you can without leaning.",
+        "es": "Sube solo hasta donde puedas sin inclinar el cuerpo."
+      },
+      {
+        "en": "Lower and repeat. Switch sides after the set.",
+        "es": "Baja y repite. Cambia de lado al terminar la serie."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 10,
+      "perSide": true
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Shifting your weight away from the lifting leg.",
+        "es": "Desplazar el peso hacia el lado contrario."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-wall-push-up",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Wall Push-Up",
+      "es": "Flexión en la pared"
+    },
+    "description": {
+      "en": "The gentlest push-up, done against a wall.",
+      "es": "La flexión más suave, apoyada en la pared."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "upper"
+    ],
+    "pattern": "wall-push-up",
+    "level": "beginner",
+    "equipment": [
+      "wall"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Stand an arm's length from a wall, hands on it at shoulder height and a little wider than shoulders.",
+      "es": "De pie, a un brazo de distancia de la pared, con las manos apoyadas a la altura de los hombros y algo más abiertas que ellos."
+    },
+    "steps": [
+      {
+        "en": "Bend your elbows to bring your chest towards the wall, body straight.",
+        "es": "Flexiona los codos para acercar el pecho a la pared con el cuerpo recto."
+      },
+      {
+        "en": "Push the wall away to return.",
+        "es": "Empuja la pared para volver."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 12
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Letting the hips sag towards the wall.",
+        "es": "Dejar que la cadera se adelante hacia la pared."
+      }
+    ],
+    "easier": null,
+    "harder": "ex-incline-push-up",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-incline-push-up",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Incline Push-Up",
+      "es": "Flexión inclinada"
+    },
+    "description": {
+      "en": "A push-up with hands raised on a counter, table or sturdy chair.",
+      "es": "Una flexión con las manos elevadas sobre una encimera, mesa o silla firme."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "upper",
+      "core"
+    ],
+    "pattern": "incline-push-up",
+    "level": "beginner",
+    "equipment": [
+      "chair"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Place your hands on a stable raised surface, walk your feet back until your body is in a straight line.",
+      "es": "Apoya las manos en una superficie elevada y estable y lleva los pies atrás hasta que el cuerpo forme una línea recta."
+    },
+    "steps": [
+      {
+        "en": "Lower your chest to the edge with elbows at about 45 degrees from your body.",
+        "es": "Baja el pecho hacia el borde con los codos a unos 45 grados del cuerpo."
+      },
+      {
+        "en": "Press back up, keeping your body rigid.",
+        "es": "Empuja para subir manteniendo el cuerpo firme."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 8
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Flaring the elbows straight out to the sides.",
+        "es": "Abrir los codos hacia los lados en forma de T."
+      }
+    ],
+    "easier": "ex-wall-push-up",
+    "harder": "ex-knee-push-up",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-knee-push-up",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Knee Push-Up",
+      "es": "Flexión con rodillas apoyadas"
+    },
+    "description": {
+      "en": "A floor push-up from the knees to build up to the full version.",
+      "es": "Una flexión en el suelo apoyando las rodillas, para progresar hacia la completa."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "upper",
+      "core"
+    ],
+    "pattern": "knee-push-up",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Start on hands and knees, hands under shoulders, then walk your hands forward until hips, shoulders and knees line up.",
+      "es": "Empieza a cuatro patas y adelanta las manos hasta que cadera, hombros y rodillas queden alineados."
+    },
+    "steps": [
+      {
+        "en": "Lower your chest towards the floor.",
+        "es": "Baja el pecho hacia el suelo."
+      },
+      {
+        "en": "Push back up to straight arms.",
+        "es": "Empuja hasta estirar los brazos."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 8
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Hips piking up towards the ceiling.",
+        "es": "Subir la cadera hacia el techo."
+      }
+    ],
+    "easier": "ex-incline-push-up",
+    "harder": "ex-push-up",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-push-up",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Push-Up",
+      "es": "Flexión"
+    },
+    "description": {
+      "en": "The classic full push-up for chest, shoulders, arms and core.",
+      "es": "La flexión completa clásica para pecho, hombros, brazos y abdomen."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "upper",
+      "core"
+    ],
+    "pattern": "push-up",
+    "level": "intermediate",
+    "equipment": [
+      "none"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Start in a high plank: hands under shoulders, legs straight, body in one line.",
+      "es": "Empieza en plancha alta: manos bajo los hombros, piernas estiradas y el cuerpo en línea."
+    },
+    "steps": [
+      {
+        "en": "Lower until your chest is a few centimeters from the floor.",
+        "es": "Baja hasta que el pecho quede a pocos centímetros del suelo."
+      },
+      {
+        "en": "Press back up without letting the hips sag.",
+        "es": "Empuja para subir sin dejar caer la cadera."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 8
+    },
+    "restSec": 60,
+    "mistakes": [
+      {
+        "en": "Sagging hips.",
+        "es": "Cadera hundida."
+      },
+      {
+        "en": "Only doing half the range.",
+        "es": "Hacer solo la mitad del recorrido."
+      }
+    ],
+    "easier": "ex-knee-push-up",
+    "harder": "ex-pike-push-up",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-pike-push-up",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Pike Push-Up",
+      "es": "Flexión en pica"
+    },
+    "description": {
+      "en": "A push-up in an inverted V that loads the shoulders.",
+      "es": "Una flexión en V invertida que carga los hombros."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "shoulders",
+      "upper"
+    ],
+    "pattern": "pike-push-up",
+    "level": "advanced",
+    "equipment": [
+      "none"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "From a high plank, walk your feet in and lift your hips high into an upside-down V.",
+      "es": "Desde plancha alta, acerca los pies a las manos y sube la cadera formando una V invertida."
+    },
+    "steps": [
+      {
+        "en": "Bend your elbows to lower the top of your head towards the floor between your hands.",
+        "es": "Flexiona los codos para bajar la coronilla hacia el suelo entre las manos."
+      },
+      {
+        "en": "Press back up.",
+        "es": "Empuja para volver a subir."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 6
+    },
+    "restSec": 60,
+    "mistakes": [
+      {
+        "en": "Letting the hips drop as you lower.",
+        "es": "Bajar la cadera al flexionar los brazos."
+      }
+    ],
+    "easier": "ex-push-up",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-chair-dip",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Chair Triceps Dip",
+      "es": "Fondos de tríceps en silla"
+    },
+    "description": {
+      "en": "Bend and straighten your arms with your hands on a chair to work the triceps.",
+      "es": "Flexionar y estirar los brazos con las manos en una silla para trabajar el tríceps."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "upper"
+    ],
+    "pattern": "chair-dip",
+    "level": "intermediate",
+    "equipment": [
+      "chair"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Sit on the edge of a stable chair, hands gripping the edge beside your hips. Slide forward off the seat, knees bent.",
+      "es": "Siéntate en el borde de una silla estable, con las manos agarrando el borde junto a la cadera. Desliza la cadera hacia delante con las rodillas flexionadas."
+    },
+    "steps": [
+      {
+        "en": "Bend your elbows straight back to lower your hips.",
+        "es": "Flexiona los codos hacia atrás para bajar la cadera."
+      },
+      {
+        "en": "Stop when your upper arms are about parallel to the floor or earlier if your shoulders complain.",
+        "es": "Para cuando los brazos estén paralelos al suelo, o antes si notas molestias en los hombros."
+      },
+      {
+        "en": "Press back up.",
+        "es": "Empuja para subir."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 8
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Shrugging the shoulders up to the ears.",
+        "es": "Subir los hombros hacia las orejas."
+      }
+    ],
+    "easier": "ex-overhead-triceps-extension",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-overhead-press",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Dumbbell Shoulder Press",
+      "es": "Press de hombros con mancuernas"
+    },
+    "description": {
+      "en": "Press weights overhead to strengthen shoulders and arms.",
+      "es": "Empujar el peso por encima de la cabeza para fortalecer hombros y brazos."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "shoulders",
+      "upper"
+    ],
+    "pattern": "overhead-press",
+    "level": "intermediate",
+    "equipment": [
+      "dumbbells"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Stand or sit tall with a dumbbell in each hand at shoulder height, palms facing forward.",
+      "es": "De pie o sentado, erguido, con una mancuerna en cada mano a la altura de los hombros y las palmas al frente."
+    },
+    "steps": [
+      {
+        "en": "Brace your core and press the weights up until your arms are straight.",
+        "es": "Activa el abdomen y empuja las mancuernas hacia arriba hasta estirar los brazos."
+      },
+      {
+        "en": "Lower slowly back to your shoulders.",
+        "es": "Baja despacio hasta los hombros."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 10
+    },
+    "restSec": 60,
+    "mistakes": [
+      {
+        "en": "Arching the lower back to push the weight up.",
+        "es": "Arquear la zona lumbar para subir el peso."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-floor-press",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Dumbbell Floor Press",
+      "es": "Press de pecho en el suelo"
+    },
+    "description": {
+      "en": "A chest press lying on the floor, which naturally limits the range for the shoulders.",
+      "es": "Un press de pecho tumbado en el suelo, que limita el recorrido de forma natural para cuidar los hombros."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "upper"
+    ],
+    "pattern": "floor-press",
+    "level": "beginner",
+    "equipment": [
+      "dumbbells",
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie on your back, knees bent, a dumbbell in each hand, upper arms on the floor at 45 degrees.",
+      "es": "Túmbate boca arriba con las rodillas flexionadas, una mancuerna en cada mano y los brazos apoyados en el suelo a 45 grados."
+    },
+    "steps": [
+      {
+        "en": "Press the weights up over your chest.",
+        "es": "Empuja las mancuernas hacia arriba, sobre el pecho."
+      },
+      {
+        "en": "Lower until your upper arms gently touch the floor.",
+        "es": "Baja hasta que los brazos rocen el suelo."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 10
+    },
+    "restSec": 60,
+    "mistakes": [
+      {
+        "en": "Dropping the arms onto the floor.",
+        "es": "Dejar caer los brazos contra el suelo."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-lateral-raise",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Lateral Raise",
+      "es": "Elevaciones laterales"
+    },
+    "description": {
+      "en": "Lift light weights out to the side for the outer shoulders.",
+      "es": "Subir pesos ligeros hacia los lados para la parte externa del hombro."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "shoulders"
+    ],
+    "pattern": "lateral-raise",
+    "level": "beginner",
+    "equipment": [
+      "dumbbells"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Stand tall with a light dumbbell in each hand by your sides.",
+      "es": "De pie, erguido, con una mancuerna ligera en cada mano a los lados."
+    },
+    "steps": [
+      {
+        "en": "With a slight bend in the elbows, raise your arms out to shoulder height.",
+        "es": "Con los codos ligeramente flexionados, sube los brazos hacia los lados hasta la altura de los hombros."
+      },
+      {
+        "en": "Lower slowly.",
+        "es": "Baja despacio."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 12
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Swinging the body to lift heavier weights.",
+        "es": "Balancear el cuerpo para subir más peso."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-front-raise",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Front Raise",
+      "es": "Elevaciones frontales"
+    },
+    "description": {
+      "en": "Raise weights in front of you to work the front of the shoulders.",
+      "es": "Subir pesos por delante para trabajar la parte frontal del hombro."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "shoulders"
+    ],
+    "pattern": "front-raise",
+    "level": "beginner",
+    "equipment": [
+      "dumbbells"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Stand with a light dumbbell in each hand in front of your thighs.",
+      "es": "De pie, con una mancuerna ligera en cada mano delante de los muslos."
+    },
+    "steps": [
+      {
+        "en": "Lift your arms straight in front of you to shoulder height.",
+        "es": "Sube los brazos estirados por delante hasta la altura de los hombros."
+      },
+      {
+        "en": "Lower over three seconds.",
+        "es": "Baja en tres segundos."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 10
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Leaning back as the weights rise.",
+        "es": "Echarse hacia atrás al subir los pesos."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-overhead-triceps-extension",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Overhead Triceps Extension",
+      "es": "Extensión de tríceps por encima de la cabeza"
+    },
+    "description": {
+      "en": "Lower a weight behind your head and straighten your arms to work the triceps.",
+      "es": "Bajar un peso por detrás de la cabeza y estirar los brazos para trabajar el tríceps."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "upper"
+    ],
+    "pattern": "overhead-triceps-extension",
+    "level": "beginner",
+    "equipment": [
+      "dumbbells"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Sit or stand tall holding one dumbbell with both hands above your head.",
+      "es": "Sentado o de pie, erguido, sujeta una mancuerna con las dos manos por encima de la cabeza."
+    },
+    "steps": [
+      {
+        "en": "Keeping your elbows pointing forward, bend them to lower the weight behind your head.",
+        "es": "Con los codos apuntando al frente, flexiónalos para bajar la mancuerna por detrás de la cabeza."
+      },
+      {
+        "en": "Straighten your arms to lift it back up.",
+        "es": "Estira los brazos para volver a subirla."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 10
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Elbows flaring wide.",
+        "es": "Abrir mucho los codos."
+      }
+    ],
+    "easier": null,
+    "harder": "ex-chair-dip",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-bent-over-row",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Dumbbell Bent-Over Row",
+      "es": "Remo inclinado con mancuernas"
+    },
+    "description": {
+      "en": "Pull weights towards your ribs from a hinged position to strengthen the upper back.",
+      "es": "Tirar de las mancuernas hacia las costillas desde una posición inclinada para fortalecer la parte alta de la espalda."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "back",
+      "upper"
+    ],
+    "pattern": "bent-over-row",
+    "level": "intermediate",
+    "equipment": [
+      "dumbbells"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Hold a dumbbell in each hand, hinge forward at the hips with a flat back, arms hanging.",
+      "es": "Con una mancuerna en cada mano, inclínate desde la cadera con la espalda recta y los brazos colgando."
+    },
+    "steps": [
+      {
+        "en": "Pull the weights up towards your lower ribs, squeezing your shoulder blades together.",
+        "es": "Tira de las mancuernas hacia las costillas bajas juntando los omóplatos."
+      },
+      {
+        "en": "Lower slowly to straight arms.",
+        "es": "Baja despacio hasta estirar los brazos."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 10
+    },
+    "restSec": 60,
+    "mistakes": [
+      {
+        "en": "Rounding the back.",
+        "es": "Redondear la espalda."
+      },
+      {
+        "en": "Jerking the weights up with the body.",
+        "es": "Dar tirones con el cuerpo para subir el peso."
+      }
+    ],
+    "easier": "ex-single-arm-row",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-single-arm-row",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Supported Single-Arm Row",
+      "es": "Remo a una mano con apoyo"
+    },
+    "description": {
+      "en": "A row with one hand on a chair, which supports your back.",
+      "es": "Un remo con una mano apoyada en una silla, que protege la espalda."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "back",
+      "upper"
+    ],
+    "pattern": "single-arm-row",
+    "level": "beginner",
+    "equipment": [
+      "dumbbells",
+      "chair"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Place one hand and the same-side knee on a chair, dumbbell in the other hand hanging below your shoulder.",
+      "es": "Apoya una mano y la rodilla del mismo lado en una silla, con la mancuerna en la otra mano colgando bajo el hombro."
+    },
+    "steps": [
+      {
+        "en": "Pull the weight towards your hip, elbow close to your body.",
+        "es": "Tira de la mancuerna hacia la cadera con el codo pegado al cuerpo."
+      },
+      {
+        "en": "Lower with control. Finish the set and switch sides.",
+        "es": "Baja con control. Termina la serie y cambia de lado."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 10,
+      "perSide": true
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Twisting the torso to lift the weight.",
+        "es": "Girar el tronco para subir el peso."
+      }
+    ],
+    "easier": null,
+    "harder": "ex-bent-over-row",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-band-pull-apart",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Band Pull-Apart",
+      "es": "Aperturas con banda"
+    },
+    "description": {
+      "en": "Stretch a band across your chest to strengthen the back of the shoulders and improve posture.",
+      "es": "Abrir una banda a la altura del pecho para fortalecer la parte posterior de los hombros y mejorar la postura."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "back",
+      "shoulders"
+    ],
+    "pattern": "band-pull-apart",
+    "level": "beginner",
+    "equipment": [
+      "resistance_band"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Hold a light band in front of you at shoulder height, arms straight, hands shoulder-width apart.",
+      "es": "Sujeta una banda ligera delante de ti a la altura de los hombros, con los brazos estirados y las manos a la anchura de los hombros."
+    },
+    "steps": [
+      {
+        "en": "Pull the band apart until it touches your chest, squeezing your shoulder blades.",
+        "es": "Abre la banda hasta que toque el pecho, juntando los omóplatos."
+      },
+      {
+        "en": "Return slowly.",
+        "es": "Vuelve despacio."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 15
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Shrugging the shoulders.",
+        "es": "Subir los hombros."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-band-seated-row",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Seated Band Row",
+      "es": "Remo sentado con banda"
+    },
+    "description": {
+      "en": "A seated row with a band looped around your feet.",
+      "es": "Un remo sentado con la banda pasada por los pies."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "back"
+    ],
+    "pattern": "band-seated-row",
+    "level": "beginner",
+    "equipment": [
+      "resistance_band",
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Sit tall with legs straight, a band looped around the soles of your feet, holding an end in each hand.",
+      "es": "Siéntate erguido con las piernas estiradas, la banda pasada por las plantas de los pies y un extremo en cada mano."
+    },
+    "steps": [
+      {
+        "en": "Pull your elbows back past your ribs, chest proud.",
+        "es": "Lleva los codos hacia atrás más allá de las costillas, con el pecho abierto."
+      },
+      {
+        "en": "Pause, then let your arms extend slowly.",
+        "es": "Mantén un instante y deja que los brazos se estiren despacio."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 12
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Leaning back to create the pull.",
+        "es": "Echarse hacia atrás para tirar."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-band-face-pull",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Band Face Pull",
+      "es": "Face pull con banda"
+    },
+    "description": {
+      "en": "Pull a band towards your face, elbows high, for healthy shoulders.",
+      "es": "Tirar de la banda hacia la cara con los codos altos, para unos hombros sanos."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "shoulders",
+      "back"
+    ],
+    "pattern": "band-face-pull",
+    "level": "intermediate",
+    "equipment": [
+      "resistance_band"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Anchor a band at head height in a closed door. Hold the ends, step back until there is tension.",
+      "es": "Ancla la banda a la altura de la cabeza en una puerta cerrada. Sujeta los extremos y retrocede hasta que haya tensión."
+    },
+    "steps": [
+      {
+        "en": "Pull the band towards your forehead, elbows high and wide.",
+        "es": "Tira de la banda hacia la frente con los codos altos y abiertos."
+      },
+      {
+        "en": "Finish with your hands beside your ears.",
+        "es": "Termina con las manos junto a las orejas."
+      },
+      {
+        "en": "Return slowly.",
+        "es": "Vuelve despacio."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 12
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Pulling to the chest with low elbows.",
+        "es": "Tirar hacia el pecho con los codos bajos."
+      }
+    ],
+    "easier": "ex-band-pull-apart",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-band-pulldown",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Kneeling Band Pulldown",
+      "es": "Jalón con banda de rodillas"
+    },
+    "description": {
+      "en": "Pull a band down towards your chest to work the large back muscles.",
+      "es": "Tirar de la banda hacia el pecho para trabajar los dorsales."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "back"
+    ],
+    "pattern": "band-pulldown",
+    "level": "intermediate",
+    "equipment": [
+      "resistance_band"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Anchor a band high on a closed door. Kneel facing it, arms reaching up holding the ends.",
+      "es": "Ancla la banda en lo alto de una puerta cerrada. Arrodíllate de frente con los brazos estirados hacia arriba sujetando los extremos."
+    },
+    "steps": [
+      {
+        "en": "Pull your elbows down towards your ribs.",
+        "es": "Lleva los codos hacia abajo, hacia las costillas."
+      },
+      {
+        "en": "Let your arms rise slowly back up.",
+        "es": "Deja que los brazos vuelvan a subir despacio."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 3,
+      "reps": 12
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Leaning far back.",
+        "es": "Echarse muy atrás."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-biceps-curl",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Biceps Curl",
+      "es": "Curl de bíceps"
+    },
+    "description": {
+      "en": "Bend your elbows to lift the weights, the classic arm exercise.",
+      "es": "Flexionar los codos para subir el peso: el ejercicio clásico de brazos."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "upper"
+    ],
+    "pattern": "biceps-curl",
+    "level": "beginner",
+    "equipment": [
+      "dumbbells"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Stand with a dumbbell in each hand, palms facing forward, elbows by your sides.",
+      "es": "De pie, con una mancuerna en cada mano, las palmas al frente y los codos pegados al cuerpo."
+    },
+    "steps": [
+      {
+        "en": "Bend your elbows to curl the weights towards your shoulders.",
+        "es": "Flexiona los codos para llevar las mancuernas hacia los hombros."
+      },
+      {
+        "en": "Lower slowly all the way down.",
+        "es": "Baja despacio hasta abajo del todo."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 12
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Swinging the body.",
+        "es": "Balancear el cuerpo."
+      },
+      {
+        "en": "Elbows drifting forward.",
+        "es": "Adelantar los codos."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-reverse-fly",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Bent-Over Reverse Fly",
+      "es": "Pájaros con mancuernas"
+    },
+    "description": {
+      "en": "Lift light weights out to the side while hinged forward, for the upper back.",
+      "es": "Abrir pesos ligeros hacia los lados con el tronco inclinado, para la parte alta de la espalda."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "back",
+      "shoulders"
+    ],
+    "pattern": "reverse-fly",
+    "level": "intermediate",
+    "equipment": [
+      "dumbbells"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Hinge forward with a flat back, light dumbbells hanging under your shoulders, palms facing each other.",
+      "es": "Inclínate desde la cadera con la espalda recta y las mancuernas ligeras colgando bajo los hombros, palmas enfrentadas."
+    },
+    "steps": [
+      {
+        "en": "With soft elbows, lift your arms out to the sides to shoulder height.",
+        "es": "Con los codos algo flexionados, abre los brazos hacia los lados hasta la altura de los hombros."
+      },
+      {
+        "en": "Lower with control.",
+        "es": "Baja con control."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 12
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Using weights that are too heavy and swinging.",
+        "es": "Usar demasiado peso y balancearse."
+      }
+    ],
+    "easier": "ex-band-pull-apart",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-prone-y-raise",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Prone Y Raise",
+      "es": "Elevación en Y boca abajo"
+    },
+    "description": {
+      "en": "Lying face down, lift your arms in a Y shape to strengthen the upper back.",
+      "es": "Boca abajo, elevar los brazos en forma de Y para fortalecer la parte alta de la espalda."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "back",
+      "shoulders"
+    ],
+    "pattern": "prone-y-raise",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie face down, forehead on a folded towel, arms overhead in a Y, thumbs up.",
+      "es": "Túmbate boca abajo con la frente sobre una toalla doblada y los brazos por encima de la cabeza en forma de Y, pulgares hacia arriba."
+    },
+    "steps": [
+      {
+        "en": "Lift both arms a few centimeters off the floor, drawing your shoulder blades down.",
+        "es": "Eleva ambos brazos unos centímetros llevando los omóplatos hacia abajo."
+      },
+      {
+        "en": "Hold for two seconds, then lower.",
+        "es": "Mantén dos segundos y baja."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 10
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Lifting the head and straining the neck.",
+        "es": "Levantar la cabeza y forzar el cuello."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-superman",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Back Extension Hold",
+      "es": "Extensión de espalda boca abajo"
+    },
+    "description": {
+      "en": "Lift your chest and legs slightly while lying face down to strengthen the back.",
+      "es": "Elevar un poco el pecho y las piernas boca abajo para fortalecer la espalda."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "back"
+    ],
+    "pattern": "superman",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie face down, arms by your sides, palms down, legs straight.",
+      "es": "Túmbate boca abajo con los brazos a los lados, las palmas hacia abajo y las piernas estiradas."
+    },
+    "steps": [
+      {
+        "en": "Gently lift your chest and legs a few centimeters, gaze down.",
+        "es": "Eleva suavemente el pecho y las piernas unos centímetros, mirando al suelo."
+      },
+      {
+        "en": "Hold, breathing, then lower.",
+        "es": "Mantén respirando y baja."
+      }
+    ],
+    "dose": {
+      "kind": "time",
+      "sets": 3,
+      "seconds": 15
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Lifting too high and pinching the lower back.",
+        "es": "Subir demasiado y cargar la zona lumbar."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-pelvic-tilt",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Pelvic Tilt",
+      "es": "Basculación pélvica"
+    },
+    "description": {
+      "en": "A small, gentle movement that teaches you to control your lower back and deep abs.",
+      "es": "Un movimiento pequeño y suave que te enseña a controlar la zona lumbar y el abdomen profundo."
+    },
+    "category": "mobility",
+    "bodyFocus": [
+      "core",
+      "back"
+    ],
+    "pattern": "pelvic-tilt",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie on your back, knees bent, feet flat.",
+      "es": "Túmbate boca arriba con las rodillas flexionadas y los pies apoyados."
+    },
+    "steps": [
+      {
+        "en": "Breathe out and gently flatten your lower back into the floor by tilting your pelvis.",
+        "es": "Suelta el aire y apoya suavemente la zona lumbar contra el suelo basculando la pelvis."
+      },
+      {
+        "en": "Breathe in and return to a small natural curve.",
+        "es": "Toma aire y vuelve a la curva natural."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 10
+    },
+    "restSec": 20,
+    "mistakes": [
+      {
+        "en": "Pushing with the legs or lifting the hips.",
+        "es": "Empujar con las piernas o levantar la cadera."
+      }
+    ],
+    "easier": null,
+    "harder": "ex-dead-bug",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-dead-bug",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Dead Bug",
+      "es": "Bicho muerto"
+    },
+    "description": {
+      "en": "Move opposite arm and leg while keeping your back still: core control without strain.",
+      "es": "Mover brazo y pierna contrarios manteniendo la espalda quieta: control del abdomen sin tensión."
+    },
+    "category": "stability",
+    "bodyFocus": [
+      "core"
+    ],
+    "pattern": "dead-bug",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie on your back, arms pointing to the ceiling, hips and knees bent at 90 degrees.",
+      "es": "Túmbate boca arriba con los brazos hacia el techo y caderas y rodillas a 90 grados."
+    },
+    "steps": [
+      {
+        "en": "Breathe out as you lower one arm overhead and straighten the opposite leg towards the floor.",
+        "es": "Suelta el aire mientras bajas un brazo por encima de la cabeza y estiras la pierna contraria hacia el suelo."
+      },
+      {
+        "en": "Keep your lower back gently pressed down.",
+        "es": "Mantén la zona lumbar suavemente apoyada."
+      },
+      {
+        "en": "Return and switch sides.",
+        "es": "Vuelve y cambia de lado."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 8,
+      "perSide": true
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Lower back arching off the floor.",
+        "es": "Despegar la zona lumbar del suelo."
+      }
+    ],
+    "easier": "ex-pelvic-tilt",
+    "harder": "ex-hollow-hold",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-bird-dog",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Bird Dog",
+      "es": "Pájaro-perro"
+    },
+    "description": {
+      "en": "Reach opposite arm and leg from all fours to train back and core stability.",
+      "es": "Estirar brazo y pierna contrarios desde cuadrupedia para entrenar la estabilidad de espalda y abdomen."
+    },
+    "category": "stability",
+    "bodyFocus": [
+      "core",
+      "back"
+    ],
+    "pattern": "bird-dog",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Kneel on all fours, hands under shoulders, knees under hips.",
+      "es": "A cuatro patas, con las manos bajo los hombros y las rodillas bajo la cadera."
+    },
+    "steps": [
+      {
+        "en": "Reach one arm forward and the opposite leg back until both are level with your body.",
+        "es": "Estira un brazo al frente y la pierna contraria atrás hasta que queden alineados con el cuerpo."
+      },
+      {
+        "en": "Hold for two seconds without rocking.",
+        "es": "Mantén dos segundos sin balancearte."
+      },
+      {
+        "en": "Return and switch sides.",
+        "es": "Vuelve y cambia de lado."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 8,
+      "perSide": true
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Lifting the leg too high and arching the back.",
+        "es": "Subir demasiado la pierna y arquear la espalda."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-forearm-plank",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Forearm Plank",
+      "es": "Plancha sobre antebrazos"
+    },
+    "description": {
+      "en": "Hold a straight line on your forearms and toes to build core endurance.",
+      "es": "Mantener una línea recta apoyado en antebrazos y puntas de los pies para ganar resistencia abdominal."
+    },
+    "category": "stability",
+    "bodyFocus": [
+      "core"
+    ],
+    "pattern": "forearm-plank",
+    "level": "intermediate",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie face down, elbows under shoulders, forearms on the floor.",
+      "es": "Boca abajo, con los codos bajo los hombros y los antebrazos apoyados."
+    },
+    "steps": [
+      {
+        "en": "Lift your body onto your forearms and toes, in a straight line from head to heels.",
+        "es": "Eleva el cuerpo sobre antebrazos y puntas de los pies, en línea recta de la cabeza a los talones."
+      },
+      {
+        "en": "Breathe steadily and hold.",
+        "es": "Respira con calma y mantén."
+      }
+    ],
+    "dose": {
+      "kind": "time",
+      "sets": 3,
+      "seconds": 20
+    },
+    "restSec": 40,
+    "mistakes": [
+      {
+        "en": "Hips sagging or piking.",
+        "es": "Hundir o elevar la cadera."
+      }
+    ],
+    "easier": "ex-knee-plank",
+    "harder": "ex-side-plank",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-knee-plank",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Kneeling Plank",
+      "es": "Plancha con rodillas apoyadas"
+    },
+    "description": {
+      "en": "A plank from the knees: same position, shorter lever, easier to hold well.",
+      "es": "Una plancha desde las rodillas: misma postura, palanca más corta y más fácil de mantener bien."
+    },
+    "category": "stability",
+    "bodyFocus": [
+      "core"
+    ],
+    "pattern": "knee-plank",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "On forearms and knees, walk your knees back until hips, shoulders and knees line up.",
+      "es": "Sobre antebrazos y rodillas, lleva las rodillas atrás hasta alinear cadera, hombros y rodillas."
+    },
+    "steps": [
+      {
+        "en": "Gently draw your belly button in and hold the line.",
+        "es": "Mete suavemente el ombligo y mantén la línea."
+      },
+      {
+        "en": "Breathe slowly throughout.",
+        "es": "Respira despacio todo el tiempo."
+      }
+    ],
+    "dose": {
+      "kind": "time",
+      "sets": 3,
+      "seconds": 20
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Hips pushed back towards the heels.",
+        "es": "Llevar la cadera hacia los talones."
+      }
+    ],
+    "easier": null,
+    "harder": "ex-forearm-plank",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-high-plank",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "High Plank",
+      "es": "Plancha alta"
+    },
+    "description": {
+      "en": "The top of a push-up, held: core and shoulder stability.",
+      "es": "La posición alta de la flexión, mantenida: estabilidad de abdomen y hombros."
+    },
+    "category": "stability",
+    "bodyFocus": [
+      "core",
+      "shoulders"
+    ],
+    "pattern": "high-plank",
+    "level": "intermediate",
+    "equipment": [
+      "none"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Hands under shoulders, legs straight back, body in one line.",
+      "es": "Manos bajo los hombros, piernas estiradas hacia atrás y el cuerpo en línea."
+    },
+    "steps": [
+      {
+        "en": "Push the floor away so your upper back is slightly rounded, not sunken.",
+        "es": "Empuja el suelo para que la parte alta de la espalda no se hunda."
+      },
+      {
+        "en": "Hold, breathing.",
+        "es": "Mantén respirando."
+      }
+    ],
+    "dose": {
+      "kind": "time",
+      "sets": 3,
+      "seconds": 20
+    },
+    "restSec": 40,
+    "mistakes": [
+      {
+        "en": "Locking the elbows hard.",
+        "es": "Bloquear los codos con fuerza."
+      }
+    ],
+    "easier": "ex-knee-plank",
+    "harder": "ex-plank-shoulder-tap",
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-side-plank",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Side Plank",
+      "es": "Plancha lateral"
+    },
+    "description": {
+      "en": "Holds your body sideways on one forearm to work the obliques and hip.",
+      "es": "Mantener el cuerpo de lado sobre un antebrazo para trabajar oblicuos y cadera."
+    },
+    "category": "stability",
+    "bodyFocus": [
+      "core"
+    ],
+    "pattern": "side-plank",
+    "level": "intermediate",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie on your side, elbow under shoulder, legs stacked (or bottom knee bent for an easier version).",
+      "es": "Túmbate de lado con el codo bajo el hombro y las piernas apiladas (o la rodilla de abajo flexionada para una versión más fácil)."
+    },
+    "steps": [
+      {
+        "en": "Lift your hips so your body forms a straight line.",
+        "es": "Eleva la cadera hasta formar una línea recta con el cuerpo."
+      },
+      {
+        "en": "Hold, then switch sides.",
+        "es": "Mantén y cambia de lado."
+      }
+    ],
+    "dose": {
+      "kind": "time",
+      "sets": 2,
+      "seconds": 20,
+      "perSide": true
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Letting the hips drop back.",
+        "es": "Dejar caer la cadera hacia atrás."
+      }
+    ],
+    "easier": "ex-knee-plank",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-plank-shoulder-tap",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Plank Shoulder Tap",
+      "es": "Plancha con toque de hombro"
+    },
+    "description": {
+      "en": "Tap each shoulder from a high plank while keeping your hips still.",
+      "es": "Tocar cada hombro desde la plancha alta sin mover la cadera."
+    },
+    "category": "stability",
+    "bodyFocus": [
+      "core",
+      "shoulders"
+    ],
+    "pattern": "plank-shoulder-tap",
+    "level": "intermediate",
+    "equipment": [
+      "none"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "High plank, feet a little wider than hips.",
+      "es": "Plancha alta, con los pies algo más abiertos que la cadera."
+    },
+    "steps": [
+      {
+        "en": "Lift one hand and tap the opposite shoulder.",
+        "es": "Levanta una mano y toca el hombro contrario."
+      },
+      {
+        "en": "Place it back and switch, keeping your hips level.",
+        "es": "Vuelve a apoyarla y cambia, con la cadera nivelada."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 10,
+      "perSide": true
+    },
+    "restSec": 40,
+    "mistakes": [
+      {
+        "en": "Rocking the hips side to side.",
+        "es": "Balancear la cadera de lado a lado."
+      }
+    ],
+    "easier": "ex-high-plank",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-hollow-hold",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Hollow Hold",
+      "es": "Posición hueca"
+    },
+    "description": {
+      "en": "A challenging hold that keeps the lower back pressed down while arms and legs hover.",
+      "es": "Una posición exigente: la zona lumbar pegada al suelo mientras brazos y piernas flotan."
+    },
+    "category": "stability",
+    "bodyFocus": [
+      "core"
+    ],
+    "pattern": "hollow-hold",
+    "level": "advanced",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie on your back, arms overhead, legs straight.",
+      "es": "Túmbate boca arriba con los brazos por encima de la cabeza y las piernas estiradas."
+    },
+    "steps": [
+      {
+        "en": "Press your lower back down and lift your shoulders, arms and legs a little.",
+        "es": "Pega la zona lumbar al suelo y eleva un poco hombros, brazos y piernas."
+      },
+      {
+        "en": "Hold. Bend your knees if your back starts to lift.",
+        "es": "Mantén. Flexiona las rodillas si la espalda empieza a despegarse."
+      }
+    ],
+    "dose": {
+      "kind": "time",
+      "sets": 3,
+      "seconds": 15
+    },
+    "restSec": 45,
+    "mistakes": [
+      {
+        "en": "Lower back lifting off the floor.",
+        "es": "Despegar la zona lumbar del suelo."
+      }
+    ],
+    "easier": "ex-dead-bug",
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-crunch",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Crunch",
+      "es": "Encogimiento abdominal"
+    },
+    "description": {
+      "en": "A short curl of the upper body to work the front of the abs.",
+      "es": "Un pequeño enrollamiento del tronco para trabajar el abdomen."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "core"
+    ],
+    "pattern": "crunch",
+    "level": "beginner",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie on your back, knees bent, fingertips lightly behind your ears.",
+      "es": "Túmbate boca arriba con las rodillas flexionadas y las yemas de los dedos detrás de las orejas."
+    },
+    "steps": [
+      {
+        "en": "Breathe out and curl your head and shoulders off the floor.",
+        "es": "Suelta el aire y despega la cabeza y los hombros del suelo."
+      },
+      {
+        "en": "Lower slowly.",
+        "es": "Baja despacio."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 12
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Pulling on the neck with the hands.",
+        "es": "Tirar del cuello con las manos."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  },
+  {
+    "id": "ex-reverse-crunch",
+    "status": "published",
+    "version": 1,
+    "title": {
+      "en": "Reverse Crunch",
+      "es": "Encogimiento inverso"
+    },
+    "description": {
+      "en": "Curl your hips towards your chest to work the lower abs.",
+      "es": "Llevar la cadera hacia el pecho para trabajar la parte baja del abdomen."
+    },
+    "category": "strength",
+    "bodyFocus": [
+      "core"
+    ],
+    "pattern": "reverse-crunch",
+    "level": "intermediate",
+    "equipment": [
+      "mat"
+    ],
+    "impact": "none",
+    "startPosition": {
+      "en": "Lie on your back, arms by your sides, knees bent over your hips.",
+      "es": "Túmbate boca arriba con los brazos a los lados y las rodillas flexionadas sobre la cadera."
+    },
+    "steps": [
+      {
+        "en": "Breathe out and roll your hips slightly off the floor towards your ribs.",
+        "es": "Suelta el aire y despega un poco la cadera llevándola hacia las costillas."
+      },
+      {
+        "en": "Lower slowly without swinging.",
+        "es": "Baja despacio sin balanceo."
+      }
+    ],
+    "dose": {
+      "kind": "reps",
+      "sets": 2,
+      "reps": 10
+    },
+    "restSec": 30,
+    "mistakes": [
+      {
+        "en": "Using momentum from the legs.",
+        "es": "Usar impulso con las piernas."
+      }
+    ],
+    "easier": null,
+    "harder": null,
+    "media": {
+      "kind": "none"
+    },
+    "provenance": {
+      "origin": "original",
+      "author": "Huerto content team"
+    }
+  }
+]

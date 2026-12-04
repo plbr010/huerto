@@ -1,0 +1,207 @@
+{
+  "generatedAt": "2026-12-04T08:17:44.430Z",
+  "recipes": {
+    "files": 12,
+    "total": 1185,
+    "published": 1185,
+    "bilingual": 1185,
+    "validPublishedBilingual": 1185,
+    "byMeal": {
+      "lunch": 899,
+      "dinner": 719,
+      "breakfast": 334,
+      "snack": 240
+    },
+    "byDiet": {
+      "vegan": 831,
+      "vegetarian": 198,
+      "mostly_plant": 156
+    },
+    "byDifficulty": {
+      "easy": 995,
+      "medium": 190
+    },
+    "byCost": {
+      "budget": 736,
+      "moderate": 429,
+      "premium": 20
+    },
+    "byArchetype": {
+      "grain_bowl": 45,
+      "stir_fry": 45,
+      "pasta": 45,
+      "tray_bake": 40,
+      "stew": 40,
+      "blended_soup": 40,
+      "dip_plate": 40,
+      "chopped_salad": 35,
+      "tacos": 35,
+      "curry": 35,
+      "scramble": 35,
+      "savory_toast": 35,
+      "warm_salad": 30,
+      "wraps": 30,
+      "fritters": 30,
+      "stuffed_veg": 30,
+      "spanish_rice": 25,
+      "burgers": 25,
+      "flatbread": 25,
+      "sandwich": 25,
+      "hash": 25,
+      "chili": 25,
+      "brothy_soup": 25,
+      "dal": 25,
+      "noodle_salad": 20,
+      "baked_pasta": 20,
+      "one_pot_orzo": 20,
+      "risotto": 20,
+      "polenta_bowl": 20,
+      "chickpea_omelette": 20,
+      "breakfast_burrito": 20,
+      "frittata": 20,
+      "energy_bites": 18,
+      "sheet_gnocchi": 16,
+      "savory_porridge": 16,
+      "overnight_oats": 15,
+      "porridge": 15,
+      "chia_pudding": 15,
+      "smoothie": 15,
+      "pancakes": 15,
+      "baked_oats": 15,
+      "yogurt_bowl": 15,
+      "muffins": 15,
+      "shakshuka": 15,
+      "granola": 14,
+      "fruit_toast": 14,
+      "crunch": 14,
+      "cold_soup": 8
+    },
+    "byCuisine": {
+      "breakfast": 166,
+      "spanish": 124,
+      "north_african": 122,
+      "american": 93,
+      "italian": 90,
+      "south_asian": 83,
+      "mediterranean": 66,
+      "mexican": 62,
+      "french": 55,
+      "southeast_asian": 53,
+      "levantine": 52,
+      "east_asian": 39,
+      "ethiopian": 37,
+      "japanese": 34,
+      "korean": 31,
+      "middle_eastern": 29,
+      "nordic": 28,
+      "west_african": 21
+    },
+    "tags": {
+      "budget": 736,
+      "season:autumn": 524,
+      "under_30": 432,
+      "season:summer": 368,
+      "season:winter": 352,
+      "spicy": 299,
+      "batch": 286,
+      "quick": 224,
+      "make_ahead": 219,
+      "one_pot": 210,
+      "freezer_friendly": 180,
+      "no_cook": 156,
+      "season:spring": 90
+    },
+    "coverage": {
+      "vegan": {
+        "breakfast": 211,
+        "lunch": 619,
+        "dinner": 482,
+        "snack": 199
+      },
+      "vegetarian": {
+        "breakfast": 334,
+        "lunch": 755,
+        "dinner": 580,
+        "snack": 240
+      },
+      "mostly_plant": {
+        "breakfast": 334,
+        "lunch": 899,
+        "dinner": 719,
+        "snack": 240
+      },
+      "vegan, no gluten": {
+        "breakfast": 59,
+        "lunch": 358,
+        "dinner": 276,
+        "snack": 89
+      },
+      "vegan, no peanuts/tree nuts": {
+        "breakfast": 179,
+        "lunch": 570,
+        "dinner": 435,
+        "snack": 147
+      },
+      "vegan, no soy": {
+        "breakfast": 109,
+        "lunch": 344,
+        "dinner": 285,
+        "snack": 129
+      },
+      "vegetarian, no eggs/milk": {
+        "breakfast": 211,
+        "lunch": 619,
+        "dinner": 482,
+        "snack": 199
+      },
+      "vegan, ≤20 min": {
+        "breakfast": 85,
+        "lunch": 126,
+        "dinner": 6,
+        "snack": 121
+      }
+    }
+  },
+  "exercises": {
+    "total": 108,
+    "published": 108,
+    "validPublishedBilingual": 108,
+    "byCategory": {
+      "strength": 49,
+      "mobility": 24,
+      "stability": 14,
+      "low_impact": 8,
+      "balance": 7,
+      "cardio": 6
+    },
+    "byLevel": {
+      "beginner": 64,
+      "intermediate": 37,
+      "advanced": 7
+    },
+    "byEquipment": {
+      "none": 37,
+      "mat": 36,
+      "dumbbells": 13,
+      "wall": 10,
+      "chair": 7,
+      "resistance_band": 6,
+      "step": 2,
+      "towel": 1
+    },
+    "byImpact": {
+      "none": 80,
+      "low": 23,
+      "moderate": 3,
+      "high": 2
+    }
+  },
+  "errors": 0,
+  "warnings": 3,
+  "errorList": [],
+  "warningList": [
+    "ex-prone-y-raise: title.en may contain Spanish: \"Y\"",
+    "ex-prone-y-raise: description.en may contain Spanish: \"Y\"",
+    "ex-prone-y-raise: startPosition.en may contain Spanish: \"Y\""
+  ]
+}
