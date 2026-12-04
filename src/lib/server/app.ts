@@ -32,18 +32,18 @@ interface Catalog {
   recipes: Map<string, Recipe>;
   exercises: Map<string, Exercise>;
 }
-const cg = globalThis as unknown as { __huertoCatalog?: Promise<Catalog> };
+const cg = globalThis as unknown as { __greenDietCatalog?: Promise<Catalog> };
 
 export function getCatalog(): Promise<Catalog> {
-  if (!cg.__huertoCatalog) {
-    cg.__huertoCatalog = asService(async (q) => {
+  if (!cg.__greenDietCatalog) {
+    cg.__greenDietCatalog = asService(async (q) => {
       const rs = await q.query<{ data: Recipe }>("select data from recipes where status = 'published' order by id");
       const es = await q.query<{ data: Exercise }>("select data from exercises where status = 'published' order by id");
       return { recipes: new Map(rs.map((r) => [r.data.id, r.data])), exercises: new Map(es.map((e) => [e.data.id, e.data])) };
     });
-    cg.__huertoCatalog.catch(() => (cg.__huertoCatalog = undefined));
+    cg.__greenDietCatalog.catch(() => (cg.__greenDietCatalog = undefined));
   }
-  return cg.__huertoCatalog;
+  return cg.__greenDietCatalog;
 }
 
 export async function trackEvent(subscriberId: string, name: EventName, props?: Record<string, unknown>) {

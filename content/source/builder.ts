@@ -7,7 +7,7 @@ import type { Recipe, MealSlot, RecipeDiet } from "../schema";
 import type { Grain, Protein, ProteinOp, Veg, VegOp } from "./components";
 import type { Flavor, Line, SweetFlavor } from "./flavors";
 import { COUNT_NOUNS, ing, type Allergen, type BaseUnit } from "./ingredients";
-import { capFirst, shortEn, shortEsThe, theEn, theEs, type L10n } from "./lang";
+import { capFirst, shortEn, shortEsThe, theEn, theEs, enList, esList, type L10n } from "./lang";
 
 export interface Selection {
   protein?: Protein;
@@ -181,7 +181,8 @@ export class Ctx {
   /** Optional garnish line from the flavor, if any. */
   garnish(): string | undefined {
     const g = this.sel.flavor?.garnish;
-    if (!g) return undefined;
+    // Never repeat an ingredient the dish already uses (e.g. flaxseed in the batter and on top).
+    if (!g || this.lines.has(g[0])) return undefined;
     return this.add(g[0], g[1], { optional: true });
   }
 }
@@ -195,6 +196,9 @@ export function fillEs(t: string, id: string, ph: string) {
 
 export const E = (ids: (string | undefined)[]) => theEn(ids.filter(Boolean) as string[]);
 export const S = (ids: (string | undefined)[]) => theEs(ids.filter(Boolean) as string[]);
+/** One list mixing ingredient ids and extra phrases: "the X, the Y and 200 ml water". */
+export const EL = (ids: (string | undefined)[], extra: string[]) => enList([...new Set(ids.filter(Boolean) as string[])].map((id, i) => (i === 0 ? "the " : "") + shortEn(id)).concat(extra));
+export const SL = (ids: (string | undefined)[], extra: string[]) => esList([...new Set(ids.filter(Boolean) as string[])].map(shortEsThe).concat(extra));
 export const EC = (ids: (string | undefined)[]) => capFirst(E(ids));
 export const SC = (ids: (string | undefined)[]) => capFirst(S(ids));
 
@@ -302,11 +306,17 @@ export function finalize(
     steps: c.steps,
     substitutions,
     ...(c.storage ? { storage: c.storage } : {}),
-    image: null,
+    // Original code-drawn illustration (content/scripts/render-art.ts); never presented as a photo.
+    image: {
+      src: `/art/recipes/${meta.id}.svg`,
+      alt: { en: `Illustration: ${meta.title.en}`, es: `Ilustración: ${meta.title.es}` },
+      license: "original",
+      source: "illustration",
+    },
     provenance: {
       origin: "original",
-      method: "Composed by the Huerto content pipeline from original component texts (cooking actions, flavor systems, archetype methods) written for this project.",
-      generator: "huerto-recipes@1",
+      method: "Composed by the Green Diet content pipeline from original component texts (cooking actions, flavor systems, archetype methods) written for this project.",
+      generator: "green-diet-recipes@1",
       review: "automatic",
       key: meta.key,
     },

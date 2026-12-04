@@ -1,8 +1,9 @@
 /** Lunch & dinner archetypes cooked in the oven, pan or assembled. */
 import type { Ctx } from "./builder";
 import type { Line } from "./flavors";
+import { femEs, shortEsPlural } from "./lang";
 import {
-  type Archetype, T, E, S, EC, SC, a, A, parts, splitAromatics, stepAromatics, stepSpices, stepDressing, stepFinish, shortEn, shortEsThe, esList, enList,
+  type Archetype, T, E, S, EC, SC, EL, SL, a, A, parts, splitAromatics, stepAromatics, stepSpices, stepDressing, stepFinish, shortEn, shortEsThe, esList, enList,
 } from "./arch-types";
 
 const ROASTABLE_P = ["chickpeas", "butter_beans", "tofu_firm", "tempeh", "seitan", "halloumi", "feta", "salmon", "hake", "chicken_thigh"];
@@ -97,8 +98,8 @@ const sheet_gnocchi: Archetype = {
   },
   title: (c) => T(`${c.f.en} Crispy Gnocchi with ${c.p!.title.en} & ${c.sel.veg[0].title.en}`, `Ñoquis crujientes al horno con ${esList([c.p!.title.es, c.sel.veg[0].title.es])} ${c.f.es}`),
   desc: (c) => ({
-    en: `Shelf-stable gnocchi go straight onto the tray and crisp up with ${shortEn(c.sel.veg[0].id)}, ${shortEn(c.sel.veg[1].id)} and ${shortEn(c.p!.id)}, finished with a ${c.f.descEn} sauce.`,
-    es: `Los ñoquis van directos a la bandeja y se doran con ${shortEsThe(c.sel.veg[0].id)}, ${shortEsThe(c.sel.veg[1].id)} y ${shortEsThe(c.p!.id)}; se terminan con una salsa ${c.f.descEs.replace(/^con /, "con ")}.`,
+    en: `Shelf-stable gnocchi go straight onto the tray and crisp up with ${shortEn(c.sel.veg[0].id)}, ${shortEn(c.sel.veg[1].id)} and ${shortEn(c.p!.id)}, finished with a ${c.f.descEn} dressing.`,
+    es: `Los ñoquis van directos a la bandeja y se doran con ${shortEsThe(c.sel.veg[0].id)}, ${shortEsThe(c.sel.veg[1].id)} y ${shortEsThe(c.p!.id)}; se terminan con un aliño ${c.f.descEs}.`,
   }),
 };
 
@@ -123,7 +124,7 @@ const grain_bowl: Archetype = {
     const t = parts(["a drizzle of the oil", sp.length > 0 && E(sp), "salt"], ["un chorro de aceite", sp.length > 0 && S(sp), "sal"]);
     c.step(
       `Toss ${E([a1])} with ${t.en}, spread on a lined tray and roast for ${v1.ops.roast} minutes, until tender and caramelized at the edges.`,
-      `Mezcla ${S([a1])} con ${t.es}, repárte${agreeShort(a1, "l")} en una bandeja forrada y hornea ${v1.ops.roast} minutos, hasta que esté ${agreeShort(a1, "tiern")} y ${agreeShort(a1, "dorad")} por los bordes.`,
+      `Mezcla ${S([a1])} con ${t.es}, repárte${agreeShort(a1, "l")} en una bandeja forrada y hornea ${v1.ops.roast} minutos, hasta que ${shortEsPlural(a1) ? "estén" : "esté"} ${agreeShort(a1, "tiern")} y ${agreeShort(a1, "dorad")} por los bordes.`,
       [a1, oil, ...sp, "salt"], v1.ops.roast,
     );
     const pt = c.opText(p, op);
@@ -175,7 +176,7 @@ const warm_salad: Archetype = {
     const t = parts(["a drizzle of the oil", sp.length > 0 && E(sp), "salt and pepper"], ["un chorro de aceite", sp.length > 0 && S(sp), "sal y pimienta"]);
     c.step(
       `Heat the oven to [[oven:210]]. Toss ${E([a1])} with ${t.en} and roast on a lined tray for ${v1.ops.roast} minutes.`,
-      `Precalienta el horno a [[oven:210]]. Mezcla ${S([a1])} con ${t.es} y hornéalo en una bandeja forrada durante ${v1.ops.roast} minutos.`,
+      `Precalienta el horno a [[oven:210]]. Mezcla ${S([a1])} con ${t.es} y hornea en una bandeja forrada durante ${v1.ops.roast} minutos.`,
       [a1, oil, ...sp, "salt", "black_pepper"], v1.ops.roast,
     );
     const pt = c.opText(p, op);
@@ -257,8 +258,8 @@ const noodle_salad: Archetype = {
     else c.step(pt.en, pt.es, [p.id], pt.min || undefined);
     stepDressing(c, [...dr, ...raw, ...sp], gin);
     c.step(
-      `Toss the noodles with ${E([a1, a2])} and the dressing until everything is coated. Season with salt and pepper.`,
-      `Mezcla los fideos con ${S([a1, a2])} y el aliño hasta que todo quede bien impregnado. Salpimienta.`,
+      `Toss the noodles with ${EL([a1, a2], ["the dressing"])} until everything is coated. Season with salt and pepper.`,
+      `Mezcla los fideos con ${SL([a1, a2], ["el aliño"])} hasta que todo quede bien impregnado. Salpimienta.`,
       [gi, a1, a2, "salt", "black_pepper"],
     );
     stepFinish(c, { en: `Top with the ${shortEn(p.id)}.`, es: `Coloca encima ${shortEsThe(p.id)}.` }, [...top, ...fin], g, { en: "Serve cold or at room temperature.", es: "Sirve fría o a temperatura ambiente." });
@@ -318,7 +319,7 @@ const stir_fry: Archetype = {
   title: (c) => T(`${c.f.en} ${c.p!.title.en} Stir-Fry with ${c.sel.veg[0].title.en}`, `Salteado de ${esList([c.p!.title.es, c.sel.veg[0].title.es])} ${c.f.es}`),
   desc: (c) => ({
     en: `${A(c.f.descEn)} stir-fry of ${shortEn(c.p!.id)}, ${shortEn(c.sel.veg[0].id)} and ${shortEn(c.sel.veg[1].id)}, served with ${shortEn(c.sel.grain!.id)}.`,
-    es: `Un salteado ${c.f.descEs} de ${c.p!.title.es}, ${c.sel.veg[0].title.es} y ${c.sel.veg[1].title.es}, con ${c.sel.grain!.title.es}.`,
+    es: `Salteado de ${c.p!.title.es}, ${c.sel.veg[0].title.es} y ${c.sel.veg[1].title.es}, ${c.f.descEs.startsWith("con ") ? c.f.descEs : `de sabor ${c.f.descEs}`}, servido con ${c.sel.grain!.title.es}.`,
   }),
 };
 
@@ -355,7 +356,14 @@ const pasta: Archetype = {
     } else if (!blend && sauce.length) {
       c.step(`Add ${E(sauce)} and let it bubble for 3 minutes.`, `Añade ${S(sauce)} y deja que hierva 3 minutos.`, sauce, 3);
     }
-    c.step(pt.en, pt.es, [p.id], pt.min || undefined);
+    if (op === "cold" || (op === "simmer" && (blend || !sauce.length))) {
+      // Ready-to-eat proteins still go into the hot pan, not onto a separate plate.
+      c.step(
+        `Add ${E([p.id])} to the pan and stir for 2 minutes to warm through.`,
+        `Añade ${S([p.id])} a la sartén y remueve 2 minutos para que se ${shortEsPlural(p.id) ? "calienten" : "caliente"}.`,
+        [p.id], 2,
+      );
+    } else c.step(pt.en, pt.es, [p.id], pt.min || undefined);
     c.step(
       `Add the drained pasta${blend ? " and the sauce" : ""} with a splash of the cooking water and toss for 1 minute until everything is glossy. Season with salt and pepper.`,
       `Incorpora la pasta escurrida${blend ? " y la salsa" : ""} con un chorrito del agua de cocción y mezcla 1 minuto hasta que todo quede brillante. Salpimienta.`,
@@ -367,7 +375,7 @@ const pasta: Archetype = {
   title: (c) => T(`${c.f.en} ${c.sel.grain!.id === "spaghetti" ? "Spaghetti" : "Pasta"} with ${c.p!.title.en} & ${c.sel.veg[0].title.en}`, `${c.sel.grain!.id === "spaghetti" ? "Espaguetis" : "Pasta"} con ${esList([c.p!.title.es, c.sel.veg[0].title.es])} ${c.f.es}`),
   desc: (c) => ({
     en: `Weeknight ${c.sel.grain!.id === "spaghetti" ? "spaghetti" : "pasta"} with ${shortEn(c.sel.veg[0].id)}, ${shortEn(c.sel.veg[1].id)} and ${shortEn(c.p!.id)} in a ${c.f.descEn} sauce.`,
-    es: `${c.sel.grain!.id === "spaghetti" ? "Espaguetis" : "Pasta"} de diario con ${c.sel.veg[0].title.es}, ${c.sel.veg[1].title.es} y ${c.p!.title.es} en una salsa ${c.f.descEs}.`.replace("salsa con salsa", "salsa"),
+    es: `${c.sel.grain!.id === "spaghetti" ? "Espaguetis" : "Pasta"} de diario con ${c.sel.veg[0].title.es}, ${c.sel.veg[1].title.es} y ${c.p!.title.es} en una salsa ${femEs(c.f.descEs)}.`.replace("salsa con salsa", "salsa"),
   }),
 };
 
@@ -395,13 +403,13 @@ const baked_pasta: Archetype = {
     c.step(`Add ${E([a1, a2])} and cook for ${vmin} minutes.`, `Añade ${S([a1, a2])} y cocina ${vmin} minutos.`, [a1, a2], vmin);
     stepSpices(c, sp);
     c.step(
-      `Pour in ${E([tom, ...sauce].filter((x) => x !== "olive_oil"))} and 200 ml water, add the ${shortEn(p.id)} and simmer for 10 minutes. Season well with salt and pepper.`,
-      `Vierte ${S([tom, ...sauce].filter((x) => x !== "olive_oil"))} y 200 ml de agua, añade ${shortEsThe(p.id)} y cuece a fuego suave 10 minutos. Salpimienta bien.`,
+      `Pour in ${EL([tom, ...sauce].filter((x) => x !== "olive_oil"), ["200 ml water"])}, add the ${shortEn(p.id)} and simmer for 10 minutes. Season well with salt and pepper.`,
+      `Vierte ${SL([tom, ...sauce].filter((x) => x !== "olive_oil"), ["200 ml de agua"])}, añade ${shortEsThe(p.id)} y cuece a fuego suave 10 minutos. Salpimienta bien.`,
       [tom, ...sauce.filter((x) => x !== "olive_oil"), p.id, "salt", "black_pepper"], 10,
     );
     c.step(
-      `Stir the pasta into the sauce and tip into a baking dish. Scatter over ${E(top)}${" and the mozzarella, if using"}.`,
-      `Mezcla la pasta con la salsa y pásala a una fuente de horno. Espolvorea ${S(top)} y la mozzarella, si la usas.`,
+      `Stir the pasta into the sauce and tip into a baking dish. Scatter over ${EL(top, ["the mozzarella, if using"])}.`,
+      `Mezcla la pasta con la salsa y pásala a una fuente de horno. Espolvorea ${SL(top, ["la mozzarella, si la usas"])}.`,
       [gi, ...top, cheese],
     );
     stepFinish(c, { en: "Bake for 20 minutes, until bubbling and crisp on top. Rest for 5 minutes.", es: "Hornea 20 minutos, hasta que burbujee y esté gratinada. Deja reposar 5 minutos." }, fin);
@@ -499,7 +507,7 @@ const risotto: Archetype = {
   title: (c) => T(`${c.sel.veg[0].title.en} Risotto with ${c.p!.title.en}`, `Risotto de ${c.sel.veg[0].title.es} con ${c.p!.title.es} ${c.f.es}`),
   desc: (c) => ({
     en: `A ${c.f.descEn} risotto built on ${shortEn(c.sel.veg[0].id)}, finished with ${shortEn(c.sel.veg[1].id)}, lemon and ${shortEn(c.p!.id)}. Creamy without butter or cream.`,
-    es: `Un risotto ${c.f.descEs} a base de ${c.sel.veg[0].title.es}, terminado con ${c.sel.veg[1].title.es}, limón y ${c.p!.title.es}. Cremoso sin mantequilla ni nata.`,
+    es: `Un risotto de ${c.sel.veg[0].title.es} ${c.f.descEs}, terminado con ${c.sel.veg[1].title.es}, limón y ${c.p!.title.es}. Cremoso sin mantequilla ni nata.`,
   }),
 };
 
@@ -572,7 +580,7 @@ const tacos: Archetype = {
     const dr = c.addLines(c.f.dressing.filter(([id]) => id !== "lime")); const fin = c.addLines(c.f.finish); const g = c.garnish();
     stepAromatics(c, arom, oil);
     const vmin = v1.ops.saute!;
-    c.step(`Add ${E([a1])} and cook for ${vmin} minutes, until tender and browned in places.`, `Añade ${S([a1])} y cocina ${vmin} minutos, hasta que esté ${agreeShort(a1, "tiern")} y algo ${agreeShort(a1, "tostad")}.`, [a1], vmin);
+    c.step(`Add ${E([a1])} and cook for ${vmin} minutes, until tender and browned in places.`, `Añade ${S([a1])} y cocina ${vmin} minutos, hasta que ${shortEsPlural(a1) ? "estén" : "esté"} ${agreeShort(a1, "tiern")} y algo ${agreeShort(a1, "tostad")}.`, [a1], vmin);
     stepSpices(c, sp);
     const pt = c.opText(p, op === "roast" ? "pan" : op);
     c.step(`${pt.en} Season with salt and pepper.`, `${pt.es} Salpimienta.`, [p.id, "salt", "black_pepper"], pt.min);
@@ -584,7 +592,7 @@ const tacos: Archetype = {
     );
     stepFinish(
       c,
-      { en: `Fill the tortillas with the filling, ${shortEn(a2)} and avocado${dr.length ? ", then spoon over the sauce" : ""}.`, es: `Rellena las tortillas con el guiso, ${shortEsThe(a2)} y el aguacate${dr.length ? ", y añade la salsa" : ""}.` },
+      { en: `Fill the tortillas with the filling, ${shortEn(a2)} and avocado${dr.length ? ", then spoon over the sauce" : ""}.`, es: `Rellena las tortillas con el relleno, ${shortEsThe(a2)} y el aguacate${dr.length ? ", y añade la salsa" : ""}.` },
       [...top, ...fin], g, { en: "Serve with lime wedges.", es: "Sirve con gajos de lima." },
     );
     c.steps[c.steps.length - 1].uses.push(a2, avo, lime);
@@ -680,7 +688,7 @@ const burgers: Archetype = {
   },
   title: (c) => T(`${c.f.en} ${c.p!.title.en} & ${c.sel.veg[0].title.en} Burgers`, `Hamburguesas de ${esList([c.p!.title.es, c.sel.veg[0].title.es])} ${c.f.es}`),
   desc: (c) => ({
-    en: `Homemade ${shortEn(c.p!.id)} patties with ${shortEn(c.sel.veg[0].id)}, pan-fried until crisp and served in toasted buns with ${shortEn(c.sel.veg[1].id)}. Makes four.`,
+    en: `Homemade ${shortEn(c.p!.id).replace(/s$/, "")} patties with ${shortEn(c.sel.veg[0].id)}, pan-fried until crisp and served in toasted buns with ${shortEn(c.sel.veg[1].id)}. Makes four.`,
     es: `Hamburguesas caseras de ${c.p!.title.es} con ${c.sel.veg[0].title.es}, doradas en sartén y servidas en pan tostado con ${c.sel.veg[1].title.es}. Salen cuatro.`,
   }),
 };
@@ -770,8 +778,8 @@ const stuffed_veg: Archetype = {
       [a2, ...sp, gi, p.id, "salt", "black_pepper"], v2.ops.saute,
     );
     c.step(
-      v1.id === "sweet_potato" ? `Split the sweet potatoes open, fluff the insides and pile in the filling. Return to the oven for 10 minutes.` : `Fill the shells generously and bake for 15 minutes more, until the filling is hot and the edges are browned.`,
-      v1.id === "sweet_potato" ? `Abre los boniatos, ahueca la pulpa con un tenedor y rellénalos. Vuelve a hornear 10 minutos.` : `Rellena generosamente y hornea 15 minutos más, hasta que el relleno esté caliente y los bordes dorados.`,
+      v1.id === "sweet_potato" ? `Split the sweet potatoes open, fluff the insides and pile in the filling. Return to the oven for 10 minutes.` : `Fill the ${({ red_pepper: "peppers", zucchini: "zucchini halves", eggplant: "eggplant halves" } as Record<string, string>)[v1.id]} generously and bake for 15 minutes more, until the filling is hot and the edges are browned.`,
+      v1.id === "sweet_potato" ? `Abre los boniatos, ahueca la pulpa con un tenedor y rellénalos. Vuelve a hornear 10 minutos.` : `Rellena ${({ red_pepper: "los pimientos", zucchini: "los calabacines", eggplant: "las berenjenas" } as Record<string, string>)[v1.id]} y hornea 15 minutos más, hasta que el relleno esté caliente y los bordes dorados.`,
       [], v1.id === "sweet_potato" ? 10 : 15,
     );
     stepDressing(c, dr);
@@ -782,7 +790,7 @@ const stuffed_veg: Archetype = {
     `${{ red_pepper: "Pimientos rellenos", sweet_potato: "Boniatos rellenos", zucchini: "Calabacines rellenos", eggplant: "Berenjenas rellenas" }[c.sel.veg[0].id as "red_pepper"]} de ${esList([c.p!.title.es, c.sel.grain!.title.es])} ${c.f.es}`),
   desc: (c) => ({
     en: `${c.sel.veg[0].title.en} shells baked until tender and filled with ${shortEn(c.sel.grain!.id)}, ${shortEn(c.p!.id)} and ${shortEn(c.sel.veg[1].id)}. ${A(c.f.descEn)} sauce goes on at the end.`,
-    es: `Verduras asadas y rellenas de ${c.sel.grain!.title.es}, ${c.p!.title.es} y ${c.sel.veg[1].title.es}, con una salsa ${c.f.descEs} al final.`,
+    es: `Verduras asadas y rellenas de ${c.sel.grain!.title.es}, ${c.p!.title.es} y ${c.sel.veg[1].title.es}, con una salsa ${femEs(c.f.descEs)} al final.`.replace("salsa con salsa", "salsa"),
   }),
 };
 
@@ -803,7 +811,7 @@ const flatbread: Archetype = {
     const dr = c.addLines(c.f.dressing); const fin = c.addLines(c.f.finish); const g = c.garnish();
     c.step(
       `Heat the oven to [[oven:220]]. Toss ${E([a1])} with a little oil and salt and roast on a lined tray for ${v1.ops.roast} minutes.`,
-      `Precalienta el horno a [[oven:220]]. Mezcla ${S([a1])} con un poco de aceite y sal y hornéalo en una bandeja forrada ${v1.ops.roast} minutos.`,
+      `Precalienta el horno a [[oven:220]]. Mezcla ${S([a1])} con un poco de aceite y sal y hornea en una bandeja forrada ${v1.ops.roast} minutos.`,
       [a1, oil, "salt"], v1.ops.roast,
     );
     c.step(
@@ -856,7 +864,7 @@ const polenta_bowl: Archetype = {
       [pol, ny, oil, "salt"], 5,
     );
     stepDressing(c, dr);
-    stepFinish(c, { en: "Spoon the polenta into bowls, top with the vegetables and the dressing.", es: "Reparte la polenta en platos hondos y cubre con las verduras y la salsa." }, [...top, ...fin], g);
+    stepFinish(c, { en: `Spoon the polenta into bowls, top with the vegetables, the ${shortEn(c.p!.id)} and the dressing.`, es: `Reparte la polenta en platos hondos y cubre con las verduras, ${shortEsThe(c.p!.id)} y la salsa.` }, [...top, ...fin], g);
     c.prepMin = 10; c.cookMin = 5 + vmin + pt.min;
   },
   title: (c) => T(`${c.f.en} Polenta Bowl with ${c.sel.veg[0].title.en} & ${c.p!.title.en}`, `Polenta cremosa con ${esList([c.sel.veg[0].title.es, c.p!.title.es])} ${c.f.es}`),
@@ -894,8 +902,8 @@ const sandwich: Archetype = {
     const seasonEn = op === "mash" ? "" : " Season the vegetables with a pinch of salt and pepper.";
     const seasonEs = op === "mash" ? "" : " Salpimienta ligeramente las verduras.";
     c.step(
-      `Toast the bread. Spread the ${op === "mash" ? "filling" : "dressing"} over half the slices and layer with ${E([a1, a2])}${op === "mash" ? "" : ` and the ${shortEn(p.id)}`}.${seasonEn}`,
-      `Tuesta el pan. Unta la mitad de las rebanadas con ${op === "mash" ? "el relleno" : "la salsa"} y coloca encima ${S([a1, a2])}${op === "mash" ? "" : ` y ${shortEsThe(p.id)}`}.${seasonEs}`,
+      `Toast the bread. Spread the ${op === "mash" ? "filling" : "dressing"} over half the slices and layer with ${op === "mash" ? E([a1, a2]) : E([a1, a2, p.id])}.${seasonEn}`,
+      `Tuesta el pan. Unta la mitad de las rebanadas con ${op === "mash" ? "el relleno" : "la salsa"} y coloca encima ${op === "mash" ? S([a1, a2]) : S([a1, a2, p.id])}.${seasonEs}`,
       op === "mash" ? [br, a1, a2] : [br, a1, a2, "salt", "black_pepper"],
     );
     stepFinish(c, { en: "Close the sandwiches, press down lightly and cut in half.", es: "Cierra los bocadillos, presiona un poco y córtalos por la mitad." }, fin);
@@ -904,7 +912,7 @@ const sandwich: Archetype = {
   title: (c) => T(`${c.f.en} ${c.p!.title.en} Sandwich with ${c.sel.veg[0].title.en}`, `Bocadillo de ${esList([c.p!.title.es, c.sel.veg[0].title.es])} ${c.f.es}`),
   desc: (c) => ({
     en: `A proper lunch sandwich on toasted whole-grain bread: ${shortEn(c.p!.id)}, ${shortEn(c.sel.veg[0].id)}, ${shortEn(c.sel.veg[1].id)} and a ${c.f.descEn} spread.`,
-    es: `Un bocadillo de verdad con pan integral tostado: ${c.p!.title.es}, ${c.sel.veg[0].title.es}, ${c.sel.veg[1].title.es} y una salsa ${c.f.descEs}.`,
+    es: `Un bocadillo de verdad con pan integral tostado: ${c.p!.title.es}, ${c.sel.veg[0].title.es}, ${c.sel.veg[1].title.es} y una salsa ${femEs(c.f.descEs)}.`.replace("salsa con salsa", "salsa"),
   }),
 };
 

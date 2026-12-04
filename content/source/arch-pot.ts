@@ -1,7 +1,9 @@
 /** Simmered dishes: curries, stews, chili, soups, dal. Most are batch-friendly. */
 import type { Ctx } from "./builder";
 import type { Line } from "./flavors";
-import { type Archetype, T, E, S, A, splitAromatics, stepAromatics, stepSpices, stepFinish, shortEn, shortEsThe, esList } from "./arch-types";
+import { saborEs } from "./lang";
+import { ing } from "./ingredients";
+import { type Archetype, T, E, S, EL, SL, A, splitAromatics, stepAromatics, stepSpices, stepFinish, shortEn, shortEsThe, esList } from "./arch-types";
 
 const DRY = new Set(["red_lentils", "green_lentils_dry", "yellow_split_peas"]);
 const BATCH_STORAGE = {
@@ -15,8 +17,8 @@ function simmerPot(c: Ctx, opts: { vegIds: string[]; vegMin: number; liquids: st
   const pt = c.opText(p, "simmer");
   const dry = DRY.has(p.id);
   const water = opts.extraWater + (dry ? 150 * c.servings : 0);
-  const liquidEn = `${E(opts.liquids)}${water ? ` and ${water} ml water` : ""}`;
-  const liquidEs = `${S(opts.liquids)}${water ? ` y ${water} ml de agua` : ""}`;
+  const liquidEn = water ? EL(opts.liquids, [`${water} ml water`]) : E(opts.liquids);
+  const liquidEs = water ? SL(opts.liquids, [`${water} ml de agua`]) : S(opts.liquids);
   if (dry) {
     c.step(
       `${pt.en} Stir in ${liquidEn}${opts.vegIds.length ? `, add ${E(opts.vegIds)}` : ""} and bring to the boil.`,
@@ -77,8 +79,8 @@ const curry: Archetype = {
   },
   title: (c) => T(`${c.f.en} ${c.p!.title.en} & ${c.sel.veg[0].title.en} Curry`, `Curri de ${esList([c.p!.title.es, c.sel.veg[0].title.es])} ${c.f.es.replace("al curri con coco", "con coco")}`),
   desc: (c) => ({
-    en: `${A(c.f.descEn)} curry for four with ${shortEn(c.p!.id)}, ${shortEn(c.sel.veg[0].id)} and ${shortEn(c.sel.veg[1].id)}. Make it on Sunday and lunch is sorted.`,
-    es: `Un curri ${c.f.descEs} para cuatro con ${c.p!.title.es}, ${c.sel.veg[0].title.es} y ${c.sel.veg[1].title.es}. Hazlo el domingo y tendrás comidas resueltas.`,
+    en: `${A(c.f.descEn.replace(/ curry$/, ""))} curry for four with ${shortEn(c.p!.id)}, ${shortEn(c.sel.veg[0].id)} and ${shortEn(c.sel.veg[1].id)}. Make it on Sunday and lunch is sorted.`,
+    es: `Un curri de ${c.p!.title.es}, ${c.sel.veg[0].title.es} y ${c.sel.veg[1].title.es} para cuatro, ${saborEs(c.f.descEs)}. Hazlo el domingo y tendrás comidas resueltas.`,
   }),
 };
 
@@ -117,7 +119,7 @@ const stew: Archetype = {
   title: (c) => T(`${c.f.en} ${c.p!.title.en} & ${c.sel.veg[0].title.en} Stew`, `Guiso de ${esList([c.p!.title.es, c.sel.veg[0].title.es])} ${c.f.es}`),
   desc: (c) => ({
     en: `${A(c.f.descEn)} stew of ${shortEn(c.p!.id)}, ${shortEn(c.sel.veg[0].id)} and ${shortEn(c.sel.veg[1].id)}. Serves four and freezes well.`,
-    es: `Un guiso ${c.f.descEs} de ${c.p!.title.es}, ${c.sel.veg[0].title.es} y ${c.sel.veg[1].title.es}. Para cuatro y se congela muy bien.`,
+    es: `Un guiso de ${c.p!.title.es}, ${c.sel.veg[0].title.es} y ${c.sel.veg[1].title.es}, ${saborEs(c.f.descEs)}. Para cuatro y se congela muy bien.`,
   }),
 };
 
@@ -156,7 +158,7 @@ const chili: Archetype = {
   title: (c) => T(`${c.f.en} ${c.p!.title.en} Chili with ${c.sel.veg[0].title.en}`, `Chili de ${esList([c.p!.title.es, c.sel.veg[0].title.es])} ${c.f.es}`),
   desc: (c) => ({
     en: `A thick, ${c.f.descEn} chili with ${shortEn(c.p!.id)}, ${shortEn(c.sel.veg[0].id)} and ${shortEn(c.sel.veg[1].id)}; a spoonful of cocoa adds depth. Serves four.`,
-    es: `Un chili espeso y ${c.f.descEs.split(",")[0]} con ${c.p!.title.es}, ${c.sel.veg[0].title.es} y ${c.sel.veg[1].title.es}; una cucharadita de cacao le da profundidad. Para cuatro.`,
+    es: `Un chili espeso ${saborEs(c.f.descEs.split(",")[0])}, con ${c.p!.title.es}, ${c.sel.veg[0].title.es} y ${c.sel.veg[1].title.es}; una cucharadita de cacao le da profundidad. Para cuatro.`,
   }),
 };
 
@@ -240,7 +242,7 @@ const brothy_soup: Archetype = {
   title: (c) => T(`${c.f.en} ${c.p!.title.en}, ${c.sel.veg[0].title.en} & ${c.sel.grain!.title.en} Soup`, `Sopa de ${esList([c.p!.title.es, c.sel.veg[0].title.es, c.sel.grain!.title.es])} ${c.f.es}`),
   desc: (c) => ({
     en: `A brothy, ${c.f.descEn} soup with ${shortEn(c.p!.id)}, ${shortEn(c.sel.veg[0].id)}, ${shortEn(c.sel.veg[1].id)} and a little ${shortEn(c.sel.grain!.id)} to make it a meal.`,
-    es: `Una sopa ${c.f.descEs} con ${c.p!.title.es}, ${c.sel.veg[0].title.es}, ${c.sel.veg[1].title.es} y un poco de ${c.sel.grain!.title.es} para que sea plato único.`,
+    es: `Sopa de ${c.p!.title.es}, ${c.sel.veg[0].title.es} y ${c.sel.veg[1].title.es}, ${saborEs(c.f.descEs)}, con un poco de ${c.sel.grain!.title.es} para que sea plato único.`,
   }),
 };
 
@@ -281,7 +283,7 @@ const dal: Archetype = {
   title: (c) => T(`${c.f.en} ${c.p!.title.en} Dal with ${c.sel.veg[0].title.en}`, `Dal de ${c.p!.title.es} con ${c.sel.veg[0].title.es} ${c.f.es}`),
   desc: (c) => ({
     en: `Pantry-friendly ${shortEn(c.p!.id)} cooked down until creamy with ${shortEn(c.sel.veg[0].id)} and ${c.f.descEn} spices. Cheap, filling and better the next day.`,
-    es: `${c.p!.title.es.charAt(0).toUpperCase() + c.p!.title.es.slice(1)} de despensa cocinadas hasta quedar cremosas con ${c.sel.veg[0].title.es} y especias. Barato, saciante y aún mejor al día siguiente.`,
+    es: `${c.p!.title.es.charAt(0).toUpperCase() + c.p!.title.es.slice(1)} de despensa ${ing(c.p!.id).esGender === "m" ? "cocinados hasta quedar cremosos" : "cocinadas hasta quedar cremosas"} con ${c.sel.veg[0].title.es} y especias. Barato, saciante y aún mejor al día siguiente.`,
   }),
 };
 

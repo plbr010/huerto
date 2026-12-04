@@ -1,4 +1,4 @@
--- Huerto: initial schema.
+-- Green Diet: initial schema.
 -- Runs on Supabase Postgres and on local PGlite. Every subscriber-owned table has RLS keyed
 -- on auth.uid(); the server switches to the `authenticated` role per transaction and sets
 -- request.jwt.claims, so a bug in a query cannot read another subscriber's rows.

@@ -22,7 +22,7 @@ export function Reminders({ nudges, dismissLabel }: { nudges: Nudge[]; dismissLa
     const day = now.toLocaleDateString("sv-SE");
     const hhmm = now.toTimeString().slice(0, 5);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- depends on the device clock and storage, unavailable during SSR
-    setVisible(nudges.filter((n) => (!n.after || hhmm >= n.after) && localStorage.getItem(`huerto:nudge:${n.key}`) !== day));
+    setVisible(nudges.filter((n) => (!n.after || hhmm >= n.after) && localStorage.getItem(`greendiet:nudge:${n.key}`) !== day));
   }, [nudges]);
   if (!visible.length) return null;
   return (
@@ -40,7 +40,7 @@ export function Reminders({ nudges, dismissLabel }: { nudges: Nudge[]; dismissLa
             aria-label={dismissLabel}
             className="grid min-h-11 min-w-11 place-items-center rounded-full hover:bg-white/50"
             onClick={() => {
-              localStorage.setItem(`huerto:nudge:${n.key}`, new Date().toLocaleDateString("sv-SE"));
+              localStorage.setItem(`greendiet:nudge:${n.key}`, new Date().toLocaleDateString("sv-SE"));
               setVisible((v) => v.filter((x) => x.key !== n.key));
             }}
           >

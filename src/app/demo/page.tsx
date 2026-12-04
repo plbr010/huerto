@@ -22,7 +22,7 @@ export default async function DemoPage() {
   const jar = await cookies();
   const now = await getNow();
   const offset = Number(jar.get(DEMO_CLOCK_COOKIE)?.value ?? 0) || 0;
-  const log = (jar.get("huerto_demo_log")?.value ?? "").split("|").filter(Boolean);
+  const log = (jar.get("greendiet_demo_log")?.value ?? "").split("|").filter(Boolean);
   const viewer = await getViewer();
   const states = await asService(async (q) => {
     const out: Record<string, { status: string; end: Date | null; sid: string } | null> = {};

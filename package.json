@@ -1,5 +1,5 @@
 {
-  "name": "huerto",
+  "name": "green-diet",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -14,7 +14,7 @@
     "db:import": "tsx scripts/db.ts import",
     "db:counts": "tsx scripts/db.ts counts",
     "assistant:cost": "tsx scripts/assistant-cost.ts",
-    "content:generate": "tsx content/scripts/generate-recipes.ts && tsx content/scripts/export-exercises.ts"
+    "content:generate": "tsx content/scripts/generate-recipes.ts && tsx content/scripts/export-exercises.ts && tsx content/scripts/render-art.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

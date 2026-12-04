@@ -42,8 +42,7 @@ export default async function RecipePage({ params, searchParams }: PageProps<"/r
     <article>
       <PageHeader title={r.title[lang]} subtitle={r.description[lang]} back={{ href: itemId ? "/today" : "/explore", label: t("common.back") }} />
       <Flash t={t} err={sp.err} />
-      <RecipeArt id={r.id} family={r.family} label={t("common.illustration")} className="aspect-[16/9]" />
-      <p className="mt-1 text-right text-xs text-muted">{t("common.illustration")}</p>
+      <RecipeArt id={r.id} family={r.family} image={r.image} lang={lang} label={t("common.illustration")} className="aspect-[16/9]" />
 
       {block && block !== "hidden" && (
         <div className="mt-3">

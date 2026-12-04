@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExerciseArt } from "@/components/exercise-art";
 import { notFound } from "next/navigation";
 import { moveStatusAction } from "../../../actions";
 import { GuidedTimer, type TimedStep } from "@/components/guided-timer";
@@ -50,7 +51,9 @@ export default async function SessionPage({ params }: PageProps<"/move/session/[
               if (!e) return null;
               const easier = e.easier ? cat.exercises.get(e.easier) : null;
               return (
-                <li key={b.exerciseId} className="rounded-2xl border border-line bg-card p-3">
+                <li key={b.exerciseId} className="flex gap-3 rounded-2xl border border-line bg-card p-3">
+                  <ExerciseArt exercise={e} alt={`${t("common.illustration")}: ${e.title[lang]}`} label={t("common.illustration")} showLabel={false} className="aspect-[8/5] w-28 shrink-0 self-start" />
+                  <div className="min-w-0">
                   <Link href={`/move/exercise/${e.id}`} className="font-serif text-lg text-ink hover:underline">
                     {e.title[lang]}
                   </Link>
@@ -62,6 +65,7 @@ export default async function SessionPage({ params }: PageProps<"/move/session/[
                         {t("move.easier")}: {easier.title[lang]}
                       </Link>
                     )}
+                  </div>
                   </div>
                 </li>
               );

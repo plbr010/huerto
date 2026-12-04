@@ -4,6 +4,10 @@
  *   npx tsx content/scripts/generate-recipes.ts            # fill up to targets, keep existing batches
  *   npx tsx content/scripts/generate-recipes.ts --force    # regenerate every batch from scratch
  *   npx tsx content/scripts/generate-recipes.ts --only=curry,stew
+ *   npx tsx content/scripts/generate-recipes.ts --force --full   # full catalog (archetype targets)
+ *
+ * By default the generator builds the Green Diet MVP catalog: a small, curated set
+ * (about 100 recipes) that leans on quick vegan dinners. --full uses each archetype's target.
  *
  * Batches are written to content/recipes/batch-NNN.json (100 recipes each).
  * Existing recipes are never rewritten unless --force: new recipes go into new
@@ -21,14 +25,38 @@ import type { Archetype } from "../source/arch-types";
 import { MAIN_ARCHETYPES } from "../source/arch-main";
 import { POT_ARCHETYPES } from "../source/arch-pot";
 import { MORNING_ARCHETYPES } from "../source/arch-morning";
+import { QUICK_ARCHETYPES } from "../source/arch-quick";
 
-export const ARCHETYPES: Archetype[] = [...MAIN_ARCHETYPES, ...POT_ARCHETYPES, ...MORNING_ARCHETYPES];
+// Quick archetypes go last so adding them never changes the recipes generated before them.
+export const ARCHETYPES: Archetype[] = [...MAIN_ARCHETYPES, ...POT_ARCHETYPES, ...MORNING_ARCHETYPES, ...QUICK_ARCHETYPES];
 
 const OUT = path.join(__dirname, "..", "recipes");
 const BATCH_SIZE = 100;
 const args = process.argv.slice(2);
 const FORCE = args.includes("--force");
 const ONLY = args.find((a) => a.startsWith("--only="))?.slice(7).split(",");
+const FULL = args.includes("--full");
+const QUICK_IDS = new Set(QUICK_ARCHETYPES.map((a) => a.id));
+/**
+ * MVP size per archetype: quick weeknight dinners 4, most others 2. Breakfasts and snacks
+ * that can be made without gluten get 5, so restrictive profiles still fill a week.
+ */
+const GF_FRIENDLY = new Set(["fritters", "scramble", "chickpea_omelette", "smoothie", "chia_pudding", "yogurt_bowl", "frittata", "shakshuka", "dip_plate", "crunch", "savory_porridge"]);
+export function targetOf(a: Archetype): number {
+  if (FULL) return a.target;
+  if (QUICK_IDS.has(a.id)) return 4;
+  if (GF_FRIENDLY.has(a.id)) return 5;
+  return 2;
+}
+/**
+ * In the MVP, breakfasts and snacks avoid nuts, peanuts and sesame where the archetype allows
+ * (energy bites are nut-based by nature), and the gluten-free-capable ones avoid gluten too.
+ */
+function mvpAvoid(a: Archetype): string[] {
+  if (FULL || a.meals.includes("dinner") || a.id === "energy_bites") return [];
+  return GF_FRIENDLY.has(a.id) ? ["peanuts", "tree_nuts", "sesame", "gluten"] : ["peanuts", "tree_nuts", "sesame"];
+}
+const isVeganProtein = (p?: Protein) => !p || ing(p.id).diet === "vegan";
 
 function mulberry32(seed: number) {
   return () => {
@@ -149,8 +177,9 @@ function main() {
   for (const a of ARCHETYPES) {
     if (ONLY && !ONLY.includes(a.id)) continue;
     const have = byArch.get(a.id) ?? [];
-    const need = a.target - have.length;
+    const need = targetOf(a) - have.length;
     if (need <= 0) continue;
+    // Seed prefix kept from the project's working name so the selected recipes stay stable.
     const rng = mulberry32(seedOf(`huerto:${a.id}`));
     const pool = candidates(a, rng, Math.max(400, need * 25));
     const use = new Map<string, number>();
@@ -160,7 +189,16 @@ function main() {
     }
     let made = 0;
     let rejected = 0;
-    while (made < need && pool.length) {
+    // Selections set aside by the MVP allergen preference; used only if the archetype runs short.
+    const deferred: Selection[] = [];
+    let relaxed = false;
+    for (;;) {
+      if (made >= need) break;
+      if (!pool.length) {
+        if (relaxed || !deferred.length) break;
+        relaxed = true;
+        pool.push(...deferred);
+      }
       // Score: prefer components this archetype (and the whole catalog) has used least.
       let bestIdx = -1;
       let best = Infinity;
@@ -173,7 +211,9 @@ function main() {
           u(`g:${s.grain?.id}`) +
           u(`x:${s.variant}`) +
           (globalUse.get(`f:${s.flavor?.id}`) ?? 0) * 0.05 +
-          ((s.seed % 1000) / 1000) * 1.5;
+          ((s.seed % 1000) / 1000) * 1.5 +
+          // The MVP is plant-based first: pick vegan proteins whenever the archetype allows it.
+          (!FULL && !isVeganProtein(s.protein) ? 50 : 0);
         if (sc < best) {
           best = sc;
           bestIdx = i;
@@ -206,6 +246,8 @@ function main() {
         if (rejected < 4) log.push(`  ${a.id}: build failed (${(e as Error).message})`);
         continue;
       }
+      const avoid = mvpAvoid(a);
+      if (!relaxed && avoid.length && [...recipe.allergens, ...recipe.optionalAllergens].some((x) => avoid.includes(x))) { deferred.push(s); continue; }
       const te = recipe.title.en.toLowerCase(), ts = recipe.title.es.toLowerCase();
       if (titlesEn.has(te) || titlesEs.has(ts)) { rejected++; continue; }
       // Near-duplicate guard within the archetype.
@@ -222,7 +264,7 @@ function main() {
       use.set(`x:${s.variant}`, u(`x:${s.variant}`) + 1);
       bump(`f:${s.flavor?.id}`);
     }
-    log.push(`${a.id.padEnd(18)} +${made} (target ${a.target}, had ${have.length}, rejected ${rejected})`);
+    log.push(`${a.id.padEnd(18)} +${made} (target ${targetOf(a)}, had ${have.length}, rejected ${rejected})`);
   }
 
   // Append fresh recipes into new batch files.

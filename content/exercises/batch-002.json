@@ -51,11 +51,13 @@
     "easier": null,
     "harder": "ex-dead-bug",
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-heel-taps.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -109,11 +111,13 @@
     "easier": "ex-heel-taps",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-leg-lowering.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -168,11 +172,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-pallof-press.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -227,11 +233,13 @@
     "easier": "ex-bird-dog",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-bear-plank.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -286,11 +294,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-seated-rotation.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -346,11 +356,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-suitcase-carry.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -404,11 +416,13 @@
     "easier": null,
     "harder": "ex-suitcase-carry",
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-farmer-carry.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -463,11 +477,13 @@
     "easier": "ex-plank-shoulder-tap",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-mountain-climber.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -526,11 +542,13 @@
     "easier": null,
     "harder": "ex-clock-reach",
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-single-leg-stance.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -584,11 +602,13 @@
     "easier": null,
     "harder": "ex-single-leg-stance",
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-tandem-walk.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -644,11 +664,13 @@
     "easier": "ex-single-leg-stance",
     "harder": "ex-single-leg-rdl",
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-clock-reach.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -704,11 +726,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-standing-march.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -764,11 +788,13 @@
     "easier": null,
     "harder": "ex-single-leg-stance",
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-lateral-weight-shift.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -822,11 +848,13 @@
     "easier": "ex-calf-raise",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-heel-raise-balance.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -880,11 +908,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-cat-cow.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -939,11 +969,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-childs-pose.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1003,11 +1035,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-thread-the-needle.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1062,11 +1096,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-half-kneeling-hip-flexor.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1121,11 +1157,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-hip-90-90.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1182,11 +1220,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-lunge-rotation.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1242,11 +1282,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-open-book.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1302,11 +1344,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-supine-hamstring-towel.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1361,11 +1405,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-figure-four.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1420,11 +1466,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-knee-to-wall-ankle.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1478,11 +1526,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-arm-circles.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1537,11 +1587,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-wall-slide.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1595,11 +1647,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-neck-half-circles.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1654,11 +1708,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-doorway-chest-stretch.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1713,11 +1769,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-standing-quad-stretch.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1771,11 +1829,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-standing-hip-circles.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1831,11 +1891,13 @@
     "easier": "ex-childs-pose",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-downward-dog.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1889,11 +1951,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-sphinx.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -1948,11 +2012,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-seated-twist.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2008,11 +2074,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-leg-swings.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2070,11 +2138,13 @@
     "easier": "ex-cat-cow",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-inchworm.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2128,11 +2198,13 @@
     "easier": null,
     "harder": "ex-high-knees",
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-march-in-place.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2186,11 +2258,13 @@
     "easier": null,
     "harder": "ex-skater-step",
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-step-touch.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2244,11 +2318,13 @@
     "easier": null,
     "harder": "ex-jumping-jack",
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-step-jack.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2303,11 +2379,13 @@
     "easier": "ex-step-touch",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-skater-step.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2362,11 +2440,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-standing-punches.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2420,11 +2500,13 @@
     "easier": "ex-march-in-place",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-butt-kicks.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2478,11 +2560,13 @@
     "easier": "ex-march-in-place",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-high-knees.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2536,11 +2620,13 @@
     "easier": "ex-step-jack",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-jumping-jack.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2594,11 +2680,13 @@
     "easier": "ex-bodyweight-squat",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-jump-squat.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2656,11 +2744,13 @@
     "easier": "ex-inchworm",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-walkout-burpee.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2715,11 +2805,13 @@
     "easier": "ex-step-touch",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-shadow-shuffle.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2774,11 +2866,13 @@
     "easier": "ex-march-in-place",
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-stair-climb.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   },
   {
@@ -2832,11 +2926,13 @@
     "easier": null,
     "harder": null,
     "media": {
-      "kind": "none"
+      "kind": "image",
+      "src": "/art/exercises/ex-standing-crunch.svg",
+      "license": "original"
     },
     "provenance": {
       "origin": "original",
-      "author": "Huerto content team"
+      "author": "Green Diet content team"
     }
   }
 ]

@@ -1,11 +1,11 @@
-# Huerto — mini app do assinante
+# Green Diet — mini app do assinante (MVP)
 
 App pós-pagamento de alimentação à base de plantas, movimento e hábitos, em **en-US** e **es-ES**.
 O parceiro cuida de anúncios, landing, quiz, checkout e cobrança; este app recebe os eventos
 assinados do funil, decide o acesso no servidor e entrega o plano semanal.
 
 - **Stack:** Next.js 16 (App Router), TypeScript, Tailwind v4, Postgres (Supabase em produção; PGlite embutido em dev e testes), zod.
-- **Catálogo verificado:** 1.185 receitas e 108 exercícios, todos publicados, bilíngues e válidos (`npm run content:validate`).
+- **Catálogo do MVP:** 153 receitas (82 jantares, 72 deles veganos, 26 desses em até 20 min) e 108 exercícios, todos com ilustração original, todos publicados, bilíngues e válidos (`npm run content:validate`).
 - **Sem deploy:** esta branch não está ligada a nenhuma hospedagem. Nada aqui envia e-mails, notificações ou eventos para fora.
 
 ## Rodar localmente

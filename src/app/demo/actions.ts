@@ -43,8 +43,8 @@ function event(type: string, ext: string, extra: Record<string, unknown> = {}, o
 
 async function remember(line: string) {
   const jar = await cookies();
-  const prev = (jar.get("huerto_demo_log")?.value ?? "").split("|").filter(Boolean).slice(-7);
-  jar.set("huerto_demo_log", [...prev, line].join("|"), { path: "/demo", sameSite: "lax", httpOnly: true });
+  const prev = (jar.get("greendiet_demo_log")?.value ?? "").split("|").filter(Boolean).slice(-7);
+  jar.set("greendiet_demo_log", [...prev, line].join("|"), { path: "/demo", sameSite: "lax", httpOnly: true });
 }
 
 export async function demoEventAction(f: FormData) {
@@ -75,7 +75,7 @@ export async function demoEventAction(f: FormData) {
       evt = event("access.pending", ext, {}, new Date(Date.now() - 3_600_000));
       break;
     case "duplicate": {
-      const last = (await cookies()).get(`huerto_demo_last_${ext}`)?.value;
+      const last = (await cookies()).get(`greendiet_demo_last_${ext}`)?.value;
       if (!last) return redirect("/demo");
       evt = JSON.parse(Buffer.from(last, "base64url").toString());
       break;
@@ -84,7 +84,7 @@ export async function demoEventAction(f: FormData) {
       return;
   }
   const r = await post("/api/integration/events", evt);
-  (await cookies()).set(`huerto_demo_last_${ext}`, Buffer.from(JSON.stringify(evt)).toString("base64url"), { path: "/demo", httpOnly: true, sameSite: "lax" });
+  (await cookies()).set(`greendiet_demo_last_${ext}`, Buffer.from(JSON.stringify(evt)).toString("base64url"), { path: "/demo", httpOnly: true, sameSite: "lax" });
   await remember(`${persona.name} · ${evt.type}${kind === "duplicate" ? " (resent)" : kind === "late_pending" ? " (late)" : ""} → HTTP ${r.status} ${r.json.outcome ?? r.json.error ?? ""}`);
   redirect("/demo");
 }
@@ -140,6 +140,6 @@ export async function demoClockAction(f: FormData) {
 
 export async function demoClearLogAction() {
   guard();
-  (await cookies()).delete({ name: "huerto_demo_log", path: "/demo" });
+  (await cookies()).delete({ name: "greendiet_demo_log", path: "/demo" });
   redirect("/demo");
 }

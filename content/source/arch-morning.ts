@@ -1,12 +1,12 @@
 /** Breakfasts (sweet and savory) and snacks. */
 import type { Ctx } from "./builder";
 import type { Line } from "./flavors";
-import { type Archetype, T, E, S, A, splitAromatics, stepAromatics, stepSpices, stepDressing, stepFinish, shortEn, shortEsThe, esList } from "./arch-types";
+import { type Archetype, T, E, S, EL, SL, A, enList, splitAromatics, stepAromatics, stepSpices, stepDressing, stepFinish, shortEn, shortEsThe, esList } from "./arch-types";
 
 // ─── Sweet helpers ─────────────────────────────────────────────────────────
 
 function fruitNote(id: string, mode: "top" | "mix" | "blend"): { en: string; es: string } | undefined {
-  if (mode === "blend") return id === "banana" ? { en: "peeled and broken into chunks (frozen is best)", es: "pelad{o} y troceado (mejor congelado)" } : undefined;
+  if (mode === "blend") return id === "banana" ? { en: "peeled and broken into chunks; frozen is best", es: "pelad{o} y troceado; mejor si está congelado" } : undefined;
   const m: Record<string, { en: string; es: string }> = {
     apple: mode === "mix" ? { en: "grated", es: "rallad{o}" } : { en: "thinly sliced", es: "cortad{o} en láminas finas" },
     pear: mode === "mix" ? { en: "grated", es: "rallad{o}" } : { en: "thinly sliced", es: "cortad{o} en láminas finas" },
@@ -26,7 +26,7 @@ function sweetLines(c: Ctx, mode: "top" | "mix" | "blend", o: { skipFruit?: bool
   const sw = c.sw;
   const fruit = sw.fruit && !o.skipFruit ? c.add(sw.fruit[0], sw.fruit[1] * (o.fruitScale ?? 1), { note: fruitNote(sw.fruit[0], mode) }) : undefined;
   const extras = sw.extras.map(([id, q]) => c.add(id, q, { note: id === "lemon" || id === "lime" ? { en: "zest and juice", es: "ralladura y zumo" } : id === "ginger" ? { en: "finely grated", es: "rallad{o}" } : id === "dates" || id === "dried_apricots" ? { en: "chopped", es: "picad{o}" } : undefined }));
-  const top = sw.topping ? c.add(sw.topping[0], sw.topping[1], { optional: true, note: ["almonds", "walnuts", "hazelnuts", "cashews"].includes(sw.topping[0]) ? { en: "roughly chopped", es: "picad{o}" } : undefined }) : undefined;
+  const top = sw.topping && !c.lines.has(sw.topping[0]) ? c.add(sw.topping[0], sw.topping[1], { optional: true, note: ["almonds", "walnuts", "hazelnuts", "cashews"].includes(sw.topping[0]) ? { en: "roughly chopped", es: "picad{o}" } : undefined }) : undefined;
   return { fruit, extras, top };
 }
 
@@ -156,13 +156,13 @@ const pancakes: Archetype = {
     const { fruit, extras, top } = sweetLines(c, "top");
     if (c.sel.variant !== "milk") c.step(`Mix the flaxseed with 2 tbsp water and leave for 5 minutes.`, `Mezcla la linaza con 2 cucharadas de agua y deja reposar 5 minutos.`, [binder], 5);
     c.step(
-      `In a bowl, whisk ${E([fl, bp])} with a pinch of salt. Add ${E([dr, binder, ...extras])} and stir until just combined; a few lumps are fine.`,
-      `En un cuenco, mezcla ${S([fl, bp])} con una pizca de sal. Añade ${S([dr, binder, ...extras])} y remueve lo justo para integrar; algún grumo no importa.`,
+      `In a bowl, whisk ${E([fl, bp])} with a pinch of salt. Add ${binder === "flaxseed" ? EL([dr, ...extras], ["the flax mixture"]) : E([dr, binder, ...extras])} and stir until just combined; a few lumps are fine.`,
+      `En un cuenco, mezcla ${S([fl, bp])} con una pizca de sal. Añade ${binder === "flaxseed" ? SL([dr, ...extras], ["la mezcla de linaza"]) : S([dr, binder, ...extras])} y remueve lo justo para integrar; algún grumo no importa.`,
       [fl, bp, "salt", dr, binder, ...extras],
     );
     c.step(
       `Heat a nonstick pan over medium heat and brush with a little oil. Cook small ladlefuls for 2 minutes, until bubbles appear, then flip and cook 1 minute more.`,
-      `Calienta una sartén antiadherente a fuego medio y úntala con un poco de aceite. Cocina pequeños cazos de masa 2 minutos, hasta que salgan burbujas; dales la vuelta y cocina 1 minuto más.`,
+      `Calienta una sartén antiadherente a fuego medio y úntala con un poco de aceite. Vierte la masa a cazos pequeños y cocina 2 minutos, hasta que salgan burbujas; dales la vuelta y cocina 1 minuto más.`,
       [oil], 10,
     );
     stepFinish(c, { en: `Stack the pancakes${fruit ? ` and top with ${E([fruit])}` : ""}.`, es: `Apila las tortitas${fruit ? ` y cúbrelas con ${S([fruit])}` : ""}.` }, [], top);
@@ -197,7 +197,7 @@ const baked_oats: Archetype = {
     stepFinish(c, { en: "Let it cool for 10 minutes before cutting into squares.", es: "Deja templar 10 minutos antes de cortar en porciones." }, [], top);
     c.prepMin = 10; c.cookMin = 30;
     c.tags.add("batch"); c.tags.add("make_ahead");
-    c.storage = { en: "Keeps 4 days in the fridge. Eat cold or warm a square for 30 seconds.", es: "Se conserva 4 días en la nevera. Tómalo frío o calienta una porción 30 segundos." };
+    c.storage = { en: "Keeps 4 days in the fridge. Eat it cold, or warm a square for 30 seconds.", es: "Se conserva 4 días en la nevera. Se puede tomar fría, o calentar una porción 30 segundos." };
     if (c.sw.season) c.tags.add(`season:${c.sw.season}`);
   },
   title: (c) => T(`${c.sw.en} Baked Oats`, `Avena al horno ${c.sw.es}`),
@@ -284,7 +284,12 @@ const muffins: Archetype = {
       `En otro cuenco, bate ${S([dr, oil, mp, ...extras.filter((x) => x !== "maple_syrup")])} con la mezcla de linaza. Vierte sobre los ingredientes secos${fruit ? ` junto con ${S([fruit])}` : ""} y mezcla con movimientos envolventes, lo justo.`,
       [dr, oil, mp, ...extras, ...(fruit ? [fruit] : [])],
     );
-    stepFinish(c, { en: "Divide between the cases, sprinkle the tops", es: "Reparte la masa en las cápsulas y espolvorea por encima" }, [], top, { en: "Bake for 20–22 minutes, until a skewer comes out clean.", es: "Hornea 20–22 minutos, hasta que al pinchar con un palillo salga limpio." });
+    if (top) c.step(
+      `Divide the batter between the cases and, if you like, sprinkle the tops with ${E([top])}. Bake for 20–22 minutes, until a skewer comes out clean.`,
+      `Reparte la masa en las cápsulas y, si quieres, espolvorea por encima ${S([top])}. Hornea 20–22 minutos, hasta que al pinchar con un palillo salga limpio.`,
+      [top],
+    );
+    else c.step("", "", []);
     c.steps[c.steps.length - 1].timerSec = 22 * 60;
     if (!top) { c.steps[c.steps.length - 1].en = "Divide between the cases. Bake for 20–22 minutes, until a skewer comes out clean."; c.steps[c.steps.length - 1].es = "Reparte la masa en las cápsulas. Hornea 20–22 minutos, hasta que al pinchar con un palillo salga limpio."; }
     c.prepMin = 15; c.cookMin = 22;
@@ -332,8 +337,8 @@ const energy_bites: Archetype = {
     const ex = extras.filter((x) => x !== "maple_syrup");
     c.step(`Blitz ${E([base, oats])} in a food processor until finely chopped.`, `Tritura ${S([base, oats])} en un robot de cocina hasta que quede picado fino.`, [base, oats]);
     c.step(
-      `Add ${E([dates, ...ex, ...(fruit ? [fruit] : [])])} and a pinch of salt and blend until the mixture sticks together when pressed. Add 1 tbsp water if it's too dry.`,
-      `Añade ${S([dates, ...ex, ...(fruit ? [fruit] : [])])} y una pizca de sal y tritura hasta que la mezcla se compacte al presionarla. Si está muy seca, añade 1 cucharada de agua.`,
+      `Add ${EL([dates, ...ex, ...(fruit ? [fruit] : [])], ["a pinch of salt"])} and blend until the mixture sticks together when pressed. Add 1 tbsp water if it's too dry.`,
+      `Añade ${SL([dates, ...ex, ...(fruit ? [fruit] : [])], ["una pizca de sal"])} y tritura hasta que la mezcla se compacte al presionarla. Si está muy seca, añade 1 cucharada de agua.`,
       [dates, ...ex, ...(fruit ? [fruit] : []), "salt"],
     );
     if (top) c.step(`Roll into 16 walnut-size balls with damp hands. If you like, roll them in ${E([top])} to coat.`, `Forma 16 bolitas del tamaño de una nuez con las manos húmedas. Si quieres, rebózalas en ${S([top])}.`, [top]);
@@ -379,8 +384,8 @@ const scramble: Archetype = {
     c.step(`Add ${E([a1, a2])} and cook for ${vmin} minutes, until tender.`, `Añade ${S([a1, a2])} y cocina ${vmin} minutos, hasta que todo esté tierno.`, [a1, a2], vmin);
     if (tofu) {
       c.step(
-        `Crumble the tofu into the pan with your hands. Add ${E([...extra, ...sp])} and 2 tbsp water and stir for 4 minutes, until hot and evenly golden.`,
-        `Desmenuza el tofu con las manos directamente en la sartén. Añade ${S([...extra, ...sp])} y 2 cucharadas de agua y remueve 4 minutos, hasta que esté caliente y con un color dorado uniforme.`,
+        `Crumble the tofu into the pan with your hands. Add ${EL([...extra, ...sp], ["2 tbsp water"])} and stir for 4 minutes, until hot and evenly golden.`,
+        `Desmenuza el tofu con las manos directamente en la sartén. Añade ${SL([...extra, ...sp], ["2 cucharadas de agua"])} y remueve 4 minutos, hasta que esté caliente y con un color dorado uniforme.`,
         [pr, ...extra, ...sp], 4,
       );
     } else {
@@ -441,11 +446,11 @@ const chickpea_omelette: Archetype = {
 
 const TOAST_BASES: Record<string, { line: [string, number]; en: string; es: string; howEn: string; howEs: string }> = {
   avocado: { line: ["avocado", 0.5], en: "Avocado", es: "de aguacate", howEn: "Mash the avocado with a fork and a pinch of salt.", howEs: "Machaca el aguacate con un tenedor y una pizca de sal." },
-  hummus: { line: ["hummus", 50], en: "Hummus", es: "con hummus", howEn: "Stir the hummus to loosen it.", howEs: "Remueve el hummus para aligerarlo." },
+  hummus: { line: ["hummus", 50], en: "Hummus", es: "de hummus", howEn: "Stir the hummus to loosen it.", howEs: "Remueve el hummus para aligerarlo." },
   white_beans: { line: ["white_beans", 80], en: "Smashed White Bean", es: "de alubias blancas aplastadas", howEn: "Mash the white beans with a fork, a drizzle of olive oil and a pinch of salt.", howEs: "Aplasta las alubias blancas con un tenedor, un chorrito de aceite y una pizca de sal." },
-  ricotta: { line: ["ricotta", 50], en: "Ricotta", es: "con requesón", howEn: "Season the ricotta with a pinch of salt and pepper.", howEs: "Sazona el requesón con una pizca de sal y pimienta." },
-  cottage_cheese: { line: ["cottage_cheese", 70], en: "Cottage Cheese", es: "con queso cottage", howEn: "Season the cottage cheese with a pinch of salt and pepper.", howEs: "Sazona el queso cottage con una pizca de sal y pimienta." },
-  tofu_smoked: { line: ["tofu_smoked", 60], en: "Smoked Tofu", es: "con tofu ahumado", howEn: "Slice the smoked tofu thinly.", howEs: "Corta el tofu ahumado en lonchas finas." },
+  ricotta: { line: ["ricotta", 50], en: "Ricotta", es: "de requesón", howEn: "Season the ricotta with a pinch of salt and pepper.", howEs: "Sazona el requesón con una pizca de sal y pimienta." },
+  cottage_cheese: { line: ["cottage_cheese", 70], en: "Cottage Cheese", es: "de queso cottage", howEn: "Season the cottage cheese with a pinch of salt and pepper.", howEs: "Sazona el queso cottage con una pizca de sal y pimienta." },
+  tofu_smoked: { line: ["tofu_smoked", 60], en: "Smoked Tofu", es: "de tofu ahumado", howEn: "Slice the smoked tofu thinly.", howEs: "Corta el tofu ahumado en lonchas finas." },
 };
 
 const savory_toast: Archetype = {
@@ -469,8 +474,8 @@ const savory_toast: Archetype = {
     c.step(base.howEn, base.howEs, [b, ...(c.sel.variant === "white_beans" ? [oil, "salt"] : c.sel.variant === "avocado" ? ["salt"] : c.sel.variant === "ricotta" || c.sel.variant === "cottage_cheese" ? ["salt", "black_pepper"] : [])]);
     c.step(`Toast the bread.`, `Tuesta el pan.`, [br]);
     c.step(
-      `Spread the toast with the ${base.en.toLowerCase()} base. Top with ${E([a1, a2])}, a squeeze of lemon${sp.length ? `, ${E(sp).replace(/^the /, "")}` : ""} and a drizzle of oil.`,
-      `Unta las tostadas con la base. Coloca encima ${S([a1, a2])}, unas gotas de limón${sp.length ? `, ${S(sp)}` : ""} y un hilo de aceite.`,
+      `Spread the toast with the ${base.en.toLowerCase()} base. Top with ${enList([E([a1, a2]), "a squeeze of lemon", ...sp.map((id) => shortEn(id)), "a drizzle of oil"])}.`,
+      `Unta las tostadas con ${S([base.line[0]])}. Coloca encima ${SL([a1, a2], ["unas gotas de limón", ...sp.map((id) => shortEsThe(id)), "un hilo de aceite"])}.`,
       [a1, a2, lem, ...sp, oil],
     );
     stepFinish(c, { en: "Finish with a little salt and black pepper.", es: "Termina con un poco de sal y pimienta negra." }, fin);
@@ -510,7 +515,11 @@ const breakfast_burrito: Archetype = {
     if (p.id === "eggs") c.step(`Push everything to one side, pour the beaten eggs into the space and scramble gently until just set, then mix together.`, `Aparta todo a un lado, vierte los huevos batidos en el hueco y revuélvelos con suavidad hasta que cuajen; después mézclalo todo.`, [pr], 3);
     else { const pt = c.opText(p, "pan"); c.step(pt.en, pt.es, [pr], pt.min); }
     c.step(`Warm the tortillas for 20 seconds per side in a dry pan.`, `Calienta las tortillas 20 segundos por cada lado en una sartén sin aceite.`, [tor]);
-    stepFinish(c, { en: "Divide the filling between the tortillas, add the salsa and avocado if using, season with pepper, then fold in the sides and roll up.", es: "Reparte el relleno en las tortillas, añade la salsa y el aguacate si lo usas, pon pimienta, dobla los laterales y enrolla." }, fin);
+    c.step(
+      `Divide the filling between the tortillas, add the salsa and avocado if using${fin.length ? `, scatter over ${E(fin)}` : ""}, season with pepper, then fold in the sides and roll up.`,
+      `Reparte el relleno en las tortillas, añade la salsa y el aguacate si lo usas${fin.length ? `, reparte por encima ${S(fin)}` : ""}, pon pimienta, dobla los laterales y enrolla.`,
+      [...fin],
+    );
     c.steps[c.steps.length - 1].uses.push(salsa, avo, "black_pepper");
     c.prepMin = 10; c.cookMin = 20;
   },
@@ -690,7 +699,7 @@ const crunch: Archetype = {
     c.step(`${op.en} Toss with half the oil and a pinch of salt and roast for 20 minutes.`, `${op.es} Mézcla${shortEsThe(p.id).startsWith("las ") ? "las" : shortEsThe(p.id).startsWith("la ") ? "la" : shortEsThe(p.id).startsWith("los ") ? "los" : "lo"} con la mitad del aceite y una pizca de sal y hornea 20 minutos.`, [p.id, oil, "salt"], 20);
     c.step(
       `Add ${E([nut])} to the tray with the rest of the oil and ${E([...sp, ...swt])}. Toss and roast for 8–10 minutes more, until everything is crisp and fragrant.`,
-      `Añade ${S([nut])} a la bandeja con el resto del aceite y ${S([...sp, ...swt])}. Mezcla y hornea 8–10 minutos más, hasta que todo esté crujiente y huela bien.`,
+      `Añade ${S([nut])} a la bandeja con ${esList(["el resto del aceite", ...[...sp, ...swt].map((id) => shortEsThe(id))])}. Mezcla y hornea 8–10 minutos más, hasta que todo esté crujiente y huela bien.`,
       [nut, ...sp, ...swt], 10,
     );
     c.step(`Season with pepper and let cool completely on the tray; it crisps further as it cools.`, `Añade pimienta y deja enfriar del todo en la bandeja; se vuelve más crujiente al enfriarse.`, ["black_pepper"]);
@@ -698,7 +707,7 @@ const crunch: Archetype = {
     c.tags.add("make_ahead"); c.tags.add("batch");
     c.storage = { en: "Best on the day; keeps 3 days in an open jar (a closed jar softens it).", es: "Mejor el mismo día; aguanta 3 días en un tarro sin cerrar (cerrado se ablanda)." };
   },
-  title: (c) => T(`${c.f.en} ${c.p!.title.en} & ${shortEn(c.sel.variant!)} Crunch`, `Picoteo crujiente de ${c.p!.title.es} y ${shortEsThe(c.sel.variant!).replace(/^(el|la|los|las) /, "")} ${c.f.es}`),
+  title: (c) => T(`${c.f.en} ${c.p!.title.en} & ${shortEn(c.sel.variant!).replace(/s$/, "")} Crunch`, `Picoteo crujiente de ${c.p!.title.es} y ${shortEsThe(c.sel.variant!).replace(/^(el|la|los|las) /, "")} ${c.f.es}`),
   desc: (c) => ({
     en: `Oven-crisped ${shortEn(c.p!.id)} and ${shortEn(c.sel.variant!)} with ${c.f.descEn} seasoning. A savory snack for the week.`,
     es: `${c.p!.title.es.charAt(0).toUpperCase() + c.p!.title.es.slice(1)} y ${shortEsThe(c.sel.variant!).replace(/^(el|la|los|las) /, "")} crujientes al horno con especias. Un picoteo salado para la semana.`,

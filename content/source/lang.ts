@@ -45,6 +45,16 @@ export function esList(items: string[]): string {
 export const enThe = (ids: string[]) => "the " + enList(ids.map(enName));
 export const esTheList = (ids: string[]) => esList(ids.map(esThe));
 
+/** Flavor descriptions are written for masculine nouns ("un guiso ahumado"); this gives the feminine form ("una sopa ahumada"). */
+const FEM: Record<string, string> = { ahumado: "ahumada", fresco: "fresca", "mediterráneo": "mediterránea", especiado: "especiada", "aromático": "aromática", sabroso: "sabrosa", intenso: "intensa", cremoso: "cremosa", vivo: "viva", "clásico": "clásica", "cálido": "cálida", "rústico": "rústica", untuoso: "untuosa" };
+/** "de sabor ahumado" / "con salsa romesco": a flavor phrase that can follow any noun. */
+export function saborEs(descEs: string): string {
+  return descEs.startsWith("con ") ? descEs : `de sabor ${descEs}`;
+}
+export function femEs(s: string): string {
+  return s.replace(/[a-záéíóúñ]+/g, (w) => FEM[w] ?? w);
+}
+
 export function capFirst(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
@@ -167,6 +177,8 @@ const SHORT: Record<string, [string, string]> = {
   dill: ["dill", "eneldo|ms"],
   chives: ["chives", "cebollino|ms"],
   bay_leaf: ["bay leaves", "laurel|ms"],
+  sunflower_seeds: ["sunflower seeds", "pipas de girasol|fp"],
+  peanuts: ["peanuts", "cacahuetes|mp"],
   hummus: ["hummus", "hummus|ms"],
   salsa: ["salsa", "salsa|fs"],
 };

@@ -39,7 +39,7 @@ export default async function SwapPage({ params, searchParams }: PageProps<"/swa
         {data.options.map(({ recipe: r, reasons }) => (
           <li key={r.id} className="rounded-2xl border border-line bg-card p-3">
             <div className="flex gap-3">
-              <RecipeArt id={r.id} family={r.family} label={t("common.illustration")} className="aspect-[4/3] w-24 shrink-0" />
+              <RecipeArt id={r.id} family={r.family} image={r.image} lang={lang} label={t("common.illustration")} className="aspect-[4/3] w-24 shrink-0" />
               <div className="min-w-0 flex-1">
                 <h3 className="font-serif text-lg leading-snug text-ink">
                   <Link href={`/recipe/${r.id}`} className="hover:underline">

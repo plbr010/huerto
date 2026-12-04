@@ -12,7 +12,7 @@ Every request carries:
 
 ```
 Content-Type: application/json
-X-Huerto-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, "<t>.<raw body>")>
+X-Green-Diet-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, "<t>.<raw body>")>
 ```
 
 - `secret` is `FUNNEL_SIGNING_SECRET`, shared out of band (at least 32 random bytes).
@@ -29,7 +29,7 @@ const t = Math.floor(Date.now() / 1000);
 const v1 = crypto.createHmac("sha256", process.env.FUNNEL_SIGNING_SECRET).update(`${t}.${body}`).digest("hex");
 await fetch(`${APP_URL}/api/integration/events`, {
   method: "POST",
-  headers: { "content-type": "application/json", "x-huerto-signature": `t=${t},v1=${v1}` },
+  headers: { "content-type": "application/json", "x-green-diet-signature": `t=${t},v1=${v1}` },
   body,
 });
 ```

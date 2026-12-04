@@ -130,8 +130,8 @@ export const FLAVORS: Flavor[] = [
     id: "tomato_basil", cuisine: "italian", en: "Tomato-Basil", es: "con tomate y albahaca",
     descEn: "classic tomato-basil", descEs: "clásico con tomate y albahaca",
     aromatics: [["onion", 0.25], ["garlic", 1]], spices: [["oregano", 0.25]],
-    sauce: [["passata", 120]], dressing: [["olive_oil", 1], ["lemon", 0.25]],
-    finish: [["basil", 4]], garnish: ["hard_cheese", 10],
+    sauce: [["passata", 120]], dressing: [["olive_oil", 1], ["tomato_paste", 0.5], ["lemon", 0.25]],
+    finish: [["basil", 4]], garnish: ["cherry_tomatoes", 60],
     fits: ["pasta", "simmer", "roast", "handheld", "soup", "rice"],
   },
   {
@@ -140,7 +140,7 @@ export const FLAVORS: Flavor[] = [
     aromatics: [["garlic", 0.5]], spices: [],
     sauce: [["basil", 10], ["sunflower_seeds", 10], ["olive_oil", 1], ["nutritional_yeast", 0.5], ["lemon", 0.25]],
     dressing: [["basil", 10], ["sunflower_seeds", 10], ["olive_oil", 1], ["nutritional_yeast", 0.5], ["lemon", 0.25]],
-    finish: [], garnish: ["pine_nuts", 8],
+    finish: [], garnish: ["cherry_tomatoes", 60],
     fits: ["pasta", "bowl", "roast", "salad", "handheld"],
   },
   {
@@ -156,7 +156,7 @@ export const FLAVORS: Flavor[] = [
     descEn: "herby za'atar", descEs: "aromático con za'atar",
     aromatics: [["red_onion", 0.25], ["garlic", 0.5]], spices: [["zaatar", 0.5]],
     sauce: [["canned_tomatoes", 100]], dressing: [["olive_oil", 1], ["lemon", 0.25]],
-    finish: [["mint", 3]], garnish: ["feta", 20],
+    finish: [["mint", 3]], garnish: ["olives", 15],
     fits: ["roast", "bowl", "salad", "handheld"],
   },
   {

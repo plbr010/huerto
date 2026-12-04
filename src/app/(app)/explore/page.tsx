@@ -118,7 +118,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
         {results.map((r) => (
           <li key={r.id}>
             <Link href={`/recipe/${r.id}`} className="block rounded-2xl border border-line bg-card p-2 hover:border-brand/40">
-              <RecipeArt id={r.id} family={r.family} label={t("common.illustration")} className="aspect-[16/9]" />
+              <RecipeArt id={r.id} family={r.family} image={r.image} lang={lang} label={t("common.illustration")} className="aspect-[16/9]" />
               <div className="px-1 pt-2 pb-1">
                 <h2 className="font-serif text-lg leading-snug text-ink">
                   {favorites.has(r.id) && <span aria-label="★">★ </span>}

@@ -4,7 +4,7 @@
  * `bg-brand` or `text-ink` follow the brand without touching components.
  */
 export const brand = {
-  name: "Huerto",
+  name: "Green Diet",
   tagline: {
     en: "Plant-forward meals, gentle movement, steady habits.",
     es: "Comida a base de plantas, movimiento amable y hábitos constantes.",

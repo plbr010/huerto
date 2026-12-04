@@ -7,12 +7,19 @@ Fonte: `npm run content:validate` (relatório em `content/reports/validation.jso
 
 | | Total | Publicados | Bilíngues (en-US + es-ES) | Válidos |
 |---|---:|---:|---:|---:|
-| Receitas | 1.185 | 1.185 | 1.185 | 1.185 |
+| Receitas | 153 | 153 | 153 | 153 |
 | Exercícios | 108 | 108 | 108 | 108 |
 
 “Válido” quer dizer que passou em todas as checagens abaixo **sem erro**. Os números saem dos
 arquivos JSON que o importador carrega, não de estimativas, e o banco conta só o que está
 publicado. Não há rascunhos nem fichas vazias no catálogo.
+
+**Catálogo do MVP (Green Diet).** O gerador monta por padrão um catálogo enxuto e curado:
+153 receitas, das quais 82 servem para jantar e 72 desses jantares são veganos (26 ficam prontos
+em até 20 minutos, nos 6 arquétipos de jantar rápido de `content/source/arch-quick.ts`). Cafés da
+manhã e lanches evitam castanhas, amendoim e gergelim sempre que o arquétipo permite, para que
+perfis com restrições fechem a semana inteira. O catálogo completo (cerca de 1.300 receitas) ainda
+pode ser gerado com `npx tsx content/scripts/generate-recipes.ts --force --full`.
 
 ## De onde vem o conteúdo
 
@@ -27,12 +34,22 @@ determinística: rodar de novo produz os mesmos ids e textos.
 contraindicações foram escritas para o projeto (`content/source/exercises-*.ts`), com
 `provenance.origin = "original"`.
 
-**Imagens:** não há fotos. As receitas usam ilustrações SVG geradas no app a partir da família e
-do id, marcadas como “Ilustração”. Os exercícios não têm mídia (`media.kind = "none"`).
+**Imagens: 100% originais, sem fotos.** Cada receita e cada exercício tem uma ilustração SVG
+desenhada por código (`content/source/art-recipe.ts`, `content/source/art-exercise.ts`, gerada
+em `public/art/` por `content/scripts/render-art.ts`):
+
+- **receitas:** o recipiente vem do arquétipo (bowl, frigideira, assadeira, prato, copo) e cada
+  pedaço de comida vem da lista real de ingredientes da receita, com forma e cor próprias por
+  ingrediente; a cor do molho ou caldo também sai dos ingredientes;
+- **exercícios:** uma figura na posição inicial (apagada) e na final, com seta de direção e o
+  equipamento listado (cadeira, parede, degrau, colchonete, halteres, elástico, toalha).
+
+Todas aparecem marcadas como “Ilustración/Illustration”, nunca como foto, e o validador falha se
+faltar algum arquivo.
 
 **Guias e desafios** (`content/guides.ts`, `content/gentle.ts`): textos originais bilíngues.
 
-## O que foi validado automaticamente (todas as 1.185 receitas e 108 exercícios)
+## O que foi validado automaticamente (todas as 153 receitas e 108 exercícios)
 
 `content/scripts/validate.ts` sai com erro se qualquer item falhar em:
 

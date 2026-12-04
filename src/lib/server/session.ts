@@ -5,8 +5,8 @@ import { asService } from "./db";
 import { env } from "./env";
 import { accessStatus, lookupSession, type AccessStatus } from "./integration";
 
-export const SESSION_COOKIE = "huerto_session";
-export const DEMO_CLOCK_COOKIE = "huerto_demo_days";
+export const SESSION_COOKIE = "greendiet_session";
+export const DEMO_CLOCK_COOKIE = "greendiet_demo_days";
 
 /** Current time. In demo mode a cookie can move the clock forward to test "next week". */
 export async function getNow(): Promise<Date> {

@@ -5,7 +5,7 @@
  *   POST /api/integration/events        access + quiz events, idempotent by event_id
  *   POST /api/integration/access-links  returns a one-time login URL for a subscriber
  *
- * Signature header:  X-Huerto-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, `${t}.${rawBody}`)>
+ * Signature header:  X-Green-Diet-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, `${t}.${rawBody}`)>
  * Requests older/newer than 5 minutes are rejected (replay protection).
  */
 import crypto from "node:crypto";
@@ -13,7 +13,7 @@ import { z } from "zod";
 import { ALLERGENS, INGREDIENT_MAP } from "../../../content/source/ingredients";
 import type { Queryable } from "./db";
 
-export const SIGNATURE_HEADER = "x-huerto-signature";
+export const SIGNATURE_HEADER = "x-green-diet-signature";
 const TOLERANCE_SEC = 300;
 
 export function sign(secret: string, body: string, t = Math.floor(Date.now() / 1000)): string {

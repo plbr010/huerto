@@ -45,8 +45,8 @@ export function X(a: ExArgs): Exercise {
     mistakes: a.mistakes.map(l),
     easier: a.easier ? `ex-${a.easier}` : null,
     harder: a.harder ? `ex-${a.harder}` : null,
-    media: { kind: "none" },
-    provenance: { origin: "original", author: "Huerto content team" },
+    media: { kind: "image", src: `/art/exercises/ex-${a.slug}.svg`, license: "original" },
+    provenance: { origin: "original", author: "Green Diet content team" },
   };
 }
 
@@ -203,7 +203,7 @@ export const EXERCISES_A: Exercise[] = [
   X({ slug: "tibialis-raise", cat: "strength", focus: ["lower"], level: "beginner", eq: ["wall"], impact: "none",
     title: ["Wall Toe Raise", "Elevación de puntas en la pared"],
     desc: ["Strengthens the front of the shin, which helps with walking and stairs.", "Fortalece la parte delantera de la espinilla, útil para caminar y subir escaleras."],
-    start: ["Lean your back against a wall with your heels about a foot-length away.", "Apoya la espalda en la pared con los talones a un pie de distancia de ella."],
+    start: ["Lean your back against a wall with your heels about a foot-length away.", "Apoya la espalda en la pared con los talones a unos 30 cm de ella."],
     steps: [["Keeping your legs straight, lift your toes towards your shins.", "Con las piernas estiradas, sube las puntas de los pies hacia las espinillas."], ["Pause, then lower slowly without slapping the floor.", "Mantén y baja despacio, sin golpear el suelo."]],
     dose: reps(2, 15), rest: 30,
     mistakes: [["Bending the knees to cheat the lift.", "Doblar las rodillas para hacer trampa."]] }),

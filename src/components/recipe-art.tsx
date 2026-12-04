@@ -1,7 +1,9 @@
 /**
- * Consistent illustrated fallback for recipes without a licensed photo.
- * Generated from the recipe family and id, labelled as an illustration (never passed off as a photo).
+ * Recipe picture. Every catalog recipe ships an original code-drawn illustration of the dish
+ * (public/art/recipes, drawn from its real ingredients); it is always labelled as an illustration,
+ * never passed off as a photo. Recipes without one fall back to a simple generated pattern.
  */
+import type { Recipe } from "../../content/schema";
 import { hashUnit } from "@/lib/engine/plan";
 
 const PALETTES = [
@@ -12,7 +14,16 @@ const PALETTES = [
   ["#efe6ee", "#7d4e6d", "#6c9a5b", "#e8a95c"],
 ];
 
-export function RecipeArt({ id, family, label, className = "" }: { id: string; family: string; label: string; className?: string }) {
+export function RecipeArt({ id, family, label, image, lang = "en", className = "" }: { id: string; family: string; label: string; image?: Recipe["image"]; lang?: "en" | "es"; className?: string }) {
+  if (image) {
+    return (
+      <figure className={`relative overflow-hidden rounded-2xl bg-brand-soft ${className}`}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static SVG illustration, no optimisation needed */}
+        <img src={image.src} alt={image.alt[lang]} loading="lazy" className="block h-full w-full object-cover" />
+        <figcaption className="absolute bottom-1.5 right-1.5 rounded-full bg-white/85 px-2 py-0.5 text-[10px] font-medium text-muted">{label}</figcaption>
+      </figure>
+    );
+  }
   const p = PALETTES[Math.floor(hashUnit(id, "pal") * PALETTES.length)];
   const [bg, main, pop, warm] = p;
   const r = (k: string, a: number, b: number) => a + hashUnit(id, k) * (b - a);

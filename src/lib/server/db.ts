@@ -94,7 +94,7 @@ export async function migrate(d: Driver): Promise<string[]> {
   return applied;
 }
 
-type Global = { __huertoDb?: Promise<Driver> };
+type Global = { __greenDietDb?: Promise<Driver> };
 const g = globalThis as unknown as Global;
 
 /**
@@ -103,8 +103,8 @@ const g = globalThis as unknown as Global;
  * Postgres is never changed implicitly — run `npm run db:migrate` and `npm run db:import`.
  */
 export function getDriver(): Promise<Driver> {
-  if (!g.__huertoDb) {
-    g.__huertoDb = (async () => {
+  if (!g.__greenDietDb) {
+    g.__greenDietDb = (async () => {
       const url = env.databaseUrl;
       if (url.startsWith("postgres://") || url.startsWith("postgresql://")) return postgresDriver(url);
       const d = await pgliteDriver(url === "memory://" ? undefined : env.pgliteDir);
@@ -116,11 +116,11 @@ export function getDriver(): Promise<Driver> {
       }
       return d;
     })();
-    g.__huertoDb.catch(() => {
-      g.__huertoDb = undefined;
+    g.__greenDietDb.catch(() => {
+      g.__greenDietDb = undefined;
     });
   }
-  return g.__huertoDb;
+  return g.__greenDietDb;
 }
 
 /** Server/service context (integration events, sessions, catalog). Not for subscriber data. */
@@ -142,9 +142,9 @@ export async function asSubscriber<T>(subscriberId: string, fn: (q: Queryable) =
 
 /** For tests: drop the cached connection. */
 export async function resetDriverForTests() {
-  if (g.__huertoDb) {
-    const d = await g.__huertoDb;
+  if (g.__greenDietDb) {
+    const d = await g.__greenDietDb;
     await d.close();
-    g.__huertoDb = undefined;
+    g.__greenDietDb = undefined;
   }
 }

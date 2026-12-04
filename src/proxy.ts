@@ -11,7 +11,7 @@ const APP_PREFIXES = ["/today", "/week", "/swap", "/explore", "/recipe", "/shopp
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isApp = APP_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`));
-  if (isApp && !request.cookies.has("huerto_session")) {
+  if (isApp && !request.cookies.has("greendiet_session")) {
     return withHeaders(NextResponse.redirect(new URL("/access", request.url)));
   }
   return withHeaders(NextResponse.next());

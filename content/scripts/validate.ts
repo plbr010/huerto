@@ -20,6 +20,8 @@ const EXERCISES: Exercise[] = fs.readdirSync("content/exercises").filter((f) => 
   .flatMap((f) => JSON.parse(fs.readFileSync(path.join("content/exercises", f), "utf8")));
 import { mentions } from "./mentions";
 
+const PUBLIC_DIR = path.join(__dirname, "..", "..", "public");
+
 const ROOT = path.join(__dirname, "..");
 const errors: string[] = [];
 const warnings: string[] = [];
@@ -55,6 +57,7 @@ export function validateRecipes(recipes: Recipe[]) {
   const titlesEn = new Map<string, string>();
   const titlesEs = new Map<string, string>();
   for (const r of recipes) {
+    if (r.image && !fs.existsSync(path.join(PUBLIC_DIR, r.image.src))) err(r.id, `image file missing: ${r.image.src} (run content/scripts/render-art.ts)`);
     const parsed = recipeSchema.safeParse(r);
     if (!parsed.success) {
       err(r.id ?? "?", `schema: ${parsed.error.issues.slice(0, 3).map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`);
@@ -133,6 +136,7 @@ export function validateExercises(list: Exercise[]) {
   const keys = new Map<string, string>();
   const titles = new Set<string>();
   for (const e of list) {
+    if (e.media.kind !== "none" && !fs.existsSync(path.join(PUBLIC_DIR, e.media.src))) err(e.id, `media file missing: ${e.media.src} (run content/scripts/render-art.ts)`);
     const p = exerciseSchema.safeParse(e);
     if (!p.success) { err(e.id ?? "?", `schema: ${p.error.issues.slice(0, 3).map((i) => `${i.path.join(".")} ${i.message}`).join("; ")}`); continue; }
     if (ids.has(e.id)) err(e.id, "duplicate id");

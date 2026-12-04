@@ -17,7 +17,7 @@ export function MealCard({ item, recipe, previous, t, lang, back, compact = fals
       <div className="flex gap-3 p-3">
         {!compact && (
           <Link href={`/recipe/${recipe.id}?item=${item.id}`} className="w-28 shrink-0 sm:w-36" tabIndex={-1} aria-hidden>
-            <RecipeArt id={recipe.id} family={recipe.family} label={t("common.illustration")} className="aspect-[4/3]" />
+            <RecipeArt id={recipe.id} family={recipe.family} image={recipe.image} lang={lang} label={t("common.illustration")} className="aspect-[4/3]" />
           </Link>
         )}
         <div className="min-w-0 flex-1">

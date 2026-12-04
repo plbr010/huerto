@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ExerciseArt } from "@/components/exercise-art";
 import { Chip, Notice, PageHeader, SectionTitle } from "@/components/ui";
 import { exerciseAllowed } from "@/lib/engine/movement";
 import { getCatalog, toMovePrefs } from "@/lib/server/app";
@@ -20,6 +21,7 @@ export default async function ExercisePage({ params }: PageProps<"/move/exercise
   return (
     <article>
       <PageHeader title={e.title[lang]} subtitle={e.description[lang]} back={{ href: "/move/library", label: t("move.library") }} />
+      <ExerciseArt exercise={e} alt={`${t("common.illustration")}: ${e.title[lang]}`} label={t("common.illustration")} className="mb-4 aspect-[8/5]" />
       <ul className="mb-4 flex flex-wrap gap-1.5">
         <li><Chip tone="brand">{t(`level.${e.level}`)}</Chip></li>
         <li><Chip>{t(`impact.${e.impact}`)}</Chip></li>
